@@ -16,6 +16,11 @@
       "permanent": false
     },
     {
+      "source": "/unduh/audio-cleaner",
+      "destination": "https://github.com/zieerahman74-lang/ziee-render-pro-rilis/releases/download/audio-cleaner-latest/ZIEE-AUDIO-CLEANER-Setup.exe",
+      "permanent": false
+    },
+    {
       "source": "/rilis",
       "destination": "https://github.com/zieerahman74-lang/ziee-render-pro-rilis/releases/latest",
       "permanent": false

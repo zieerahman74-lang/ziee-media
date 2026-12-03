@@ -841,7 +841,8 @@ body{background:
   const $  = s => document.querySelector(s);
   const $$ = s => [...document.querySelectorAll(s)];
   const D  = window.SITE_DATA || {};
-  const WA = D.wa || '6281907000018';
+  // wa.me wajib format internasional: buang selain angka, awalan 0 -> 62.
+  const WA = String(D.wa || '6281907000018').replace(/\D/g, '').replace(/^0/, '62') || '6281907000018';
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
   // Terima ID (qi2tzQNKg9Q) atau link YouTube penuh (watch?v=, youtu.be/, shorts/, embed/).
   const ytId = s => { s = String(s || '').trim(); const m = s.match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([\w-]{11})/); return m ? m[1] : (/^[\w-]{11}$/.test(s) ? s : ''); };
@@ -920,12 +921,12 @@ body{background:
       $('#priceGrid').innerHTML = D.paket.map((p,i) => `
         <div class="price${p.pop ? ' pop' : ''}" data-io style="--d:${i * .08}s">
           ${p.pop ? '<span class="pop-badge">Paling Banyak Dipilih</span>' : ''}
-          <p class="p-name">${p.nama}</p>
-          <p class="p-val">${p.harga}</p>
-          <p class="p-dp">Uang Muka 50% · ${p.dp}</p>
-          <p class="p-desc">${p.desc}</p>
-          <ul class="p-list">${p.fitur.map(f => `<li><svg class="ic"><use href="#i-check"/></svg>${f}</li>`).join('')}</ul>
-          <a class="btn${p.pop ? '' : ' ghost-w'}" href="#" data-wa="Halo Ziee Media, saya ingin memesan paket ${p.nama} (${p.harga}).">Pilih ${p.nama}</a>
+          <p class="p-name">${esc(p.nama)}</p>
+          <p class="p-val">${esc(p.harga || 'Hubungi kami')}</p>
+          ${p.dp ? `<p class="p-dp">Uang Muka 50% · ${esc(p.dp)}</p>` : ''}
+          <p class="p-desc">${esc(p.desc)}</p>
+          <ul class="p-list">${(p.fitur || []).map(f => `<li><svg class="ic"><use href="#i-check"/></svg>${esc(f)}</li>`).join('')}</ul>
+          <a class="btn${p.pop ? '' : ' ghost-w'}" href="#" data-wa="${esc(`Halo Ziee Media, saya ingin memesan paket ${p.nama}${p.harga ? ` (${p.harga})` : ''}.`)}">Pilih ${esc(p.nama)}</a>
         </div>`).join('');
       observeAll();
     }

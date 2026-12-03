@@ -315,7 +315,8 @@ function compress(file,maxW,png,cb){
 
 /* ===== UNDUH site-data.js ===== */
 function unduh(){
-  DATA.wa=$('#wa').value.trim()||DEF.wa;
+  /* wa.me butuh format 62…: buang selain angka, awalan 0 diganti 62 */
+  DATA.wa=$('#wa').value.replace(/\D/g,'').replace(/^0/,'62')||DEF.wa;
   DATA.waTampil=$('#waTampil').value.trim()||DEF.waTampil;
   DATA.email=$('#email').value.trim()||DEF.email;
   DATA.ig=$('#ig').value.trim()||DEF.ig;
