@@ -93,15 +93,15 @@ window.SITE_DATA = {
       "ikon": "video",
       "desc": "Aplikasi penyuntingan video murottal dengan sinkronisasi teks Arab, terjemahan, serta pengulangan audio otomatis.",
       "tag": "Windows, Penyuntingan Video",
-      "badge": "",
-      "harga": "",
-      "satuan": "",
+      "badge": "Trial gratis 7 hari",
+      "harga": "Rp 200.000",
+      "satuan": "sekali bayar · selamanya",
       "coret": "",
-      "unduhLabel": "",
-      "unduh": "",
-      "waLabel": "Permintaan Akses",
-      "wa": "Halo Ziee Media, saya tertarik dengan aplikasi Ziee Murottal. Mohon informasi aksesnya.",
-      "catatan": ""
+      "unduhLabel": "Unduh trial gratis",
+      "unduh": "/unduh/murottal",
+      "waLabel": "Beli lisensi",
+      "wa": "Halo Ziee Media, saya ingin membeli lisensi Ziee Murottal (Rp 200.000 selamanya). Kode perangkat saya: ",
+      "catatan": "Versi 1.4.0 untuk Windows (installer ±765 MB, AI sinkron ayat sudah termasuk). Jika muncul \"Windows protected your PC\", klik More info lalu Run anyway. Trial 7 hari; setelah beli, lisensi berlaku selamanya."
     },
     {
       "nama": "Ziee Web Download Pro",

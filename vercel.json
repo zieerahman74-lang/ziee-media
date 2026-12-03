@@ -21,6 +21,11 @@
       "permanent": false
     },
     {
+      "source": "/unduh/murottal",
+      "destination": "https://github.com/zieerahman74-lang/ziee-render-pro-rilis/releases/download/murottal-latest/ZIEE-MUROTTAL-Setup.exe",
+      "permanent": false
+    },
+    {
       "source": "/rilis",
       "destination": "https://github.com/zieerahman74-lang/ziee-render-pro-rilis/releases/latest",
       "permanent": false
