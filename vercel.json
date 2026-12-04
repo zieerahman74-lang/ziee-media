@@ -26,6 +26,11 @@
       "permanent": false
     },
     {
+      "source": "/unduh/stems",
+      "destination": "https://github.com/zieerahman74-lang/ziee-render-pro-rilis/releases/download/stems-latest/ZIEE-STEMS-Setup.exe",
+      "permanent": false
+    },
+    {
       "source": "/rilis",
       "destination": "https://github.com/zieerahman74-lang/ziee-render-pro-rilis/releases/latest",
       "permanent": false

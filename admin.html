@@ -211,15 +211,15 @@ const ytId = s => { s=String(s||'').trim(); const m=s.match(/(?:v=|youtu\.be\/|s
 /* ===== APLIKASI ===== */
 const APP_F = [
   ['nama','Nama aplikasi'],['ikon','Ikon'],
-  ['desc','Deskripsi singkat','wide'],
-  ['tag','Label (pisah koma, mis: Windows, Produksi Video)'],['badge','Label hijau (mis: Trial gratis 7 hari)'],
-  ['harga','Harga (mis: Rp 350.000)'],['satuan','Satuan (mis: / tahun)'],
+  ['fitur','Keunggulan (satu per baris, maks. 4)','wide'],
+  ['gambar','Gambar kartu (kunci foto, mis: pf3, atau link gambar)'],
+  ['tag','Platform (mis: Windows atau Android)'],['badge','Label trial (mis: Trial gratis 7 hari)'],
+  ['harga','Harga (mis: Rp 350.000)'],['satuan','Satuan (mis: sekali bayar · selamanya)'],
   ['coret','Harga coret (opsional)'],['unduhLabel','Teks tombol unduh'],
   ['unduh','Link unduh / installer','wide'],
-  ['waLabel','Teks tombol WA'],['wa','Pesan WhatsApp otomatis'],
-  ['catatan','Catatan kecil di bawah tombol (opsional)','wide']
+  ['waLabel','Teks tombol WA'],['wa','Pesan WhatsApp otomatis']
 ];
-const IKON = [['video','Video'],['head','Audio / Headphone'],['dl','Unduh'],['gp','Google Play'],['app','Aplikasi umum']];
+const IKON = [['video','Video'],['book','Al-Qur\'an / Buku'],['stem','Stem / Gelombang suara'],['head','Audio / Headphone'],['dl','Unduh'],['gp','Google Play'],['app','Aplikasi umum']];
 function tampilApp(a){
   const d=document.createElement('div');
   d.className='card app-card'; d.style.background='#0A0D0B';
@@ -231,7 +231,8 @@ function tampilApp(a){
     </div>
     <div class="grid2">${APP_F.map(([k,lab,w])=>`<div${w?' style="grid-column:1/-1"':''}><label>${lab}</label>${
       k==='ikon' ? `<select class="a-ikon">${IKON.map(([v,t])=>`<option value="${v}"${(a.ikon||'video')===v?' selected':''}>${t}</option>`).join('')}</select>`
-      : (k==='desc'||k==='catatan'||k==='wa') ? `<textarea class="a-${k}" style="min-height:60px">${esc(a[k])}</textarea>`
+      : k==='fitur' ? `<textarea class="a-fitur" style="min-height:70px">${esc((a.fitur||[]).join('\n'))}</textarea>`
+      : (k==='wa') ? `<textarea class="a-${k}" style="min-height:60px">${esc(a[k])}</textarea>`
       : `<input class="a-${k}" value="${esc(a[k])}">`}</div>`).join('')}</div>`;
   $('#appList').appendChild(d);
 }
@@ -269,15 +270,15 @@ function tampilPaket(i,p){
 /* ===== FOTO ===== */
 const FOTO = [
   ['hero','Latar hero (belakang judul)'],
-  ['svc1','Layanan 1 — Website & Aplikasi'],
-  ['svc2','Layanan 2 — Produksi Audio'],
-  ['svc3','Layanan 3 — Siaran Langsung'],
-  ['pf1','Portofolio 1 — Toko Digital'],
+  ['svc1','Layanan 1 — Aplikasi Android'],
+  ['svc2','Layanan 2 — Aplikasi Windows'],
+  ['svc3','Layanan 3 — Website & Sistem Web'],
+  ['pf1','Portofolio 1 — Ziee Render Pro'],
   ['pf2','Portofolio 2 — LPTQ NTB'],
-  ['pf3','Portofolio 3 — Produksi Podcast'],
-  ['pf4','Portofolio 4 — Siaran Langsung'],
-  ['pf5','Portofolio 5 — Ziee Render Pro'],
-  ['pf6','Portofolio 6 — Web Download Pro'],
+  ['pf3','Portofolio 3 — Ziee Murottal'],
+  ['pf4','Portofolio 4 — Ziee Stems'],
+  ['pf5','Portofolio 5 — Ziee Audio Cleaner'],
+  ['pf6','Portofolio 6 — Website & Panel Admin'],
   ['qris','QRIS pembayaran'],
 ];
 function tampilFoto(){
@@ -329,7 +330,7 @@ function unduh(){
   if(salahVid.length && !confirm(salahVid.length+' link video tidak dikenali dan akan dilewati. Lanjut unduh?')) return;
   DATA.apps=[...document.querySelectorAll('#appList .app-card')].map(d=>{
     const o={}; APP_F.forEach(([k])=>{ const el=d.querySelector('.a-'+k); const v=el?el.value:'';
-      o[k]= k==='wa' ? v.replace(/^\s+/,'') : v.trim(); }); return o;   /* spasi akhir pesan WA dipertahankan */
+      o[k]= k==='wa' ? v.replace(/^\s+/,'') : k==='fitur' ? v.split('\n').map(x=>x.trim()).filter(Boolean) : v.trim(); }); return o;   /* spasi akhir pesan WA dipertahankan */
   }).filter(a=>a.nama);
   DATA.paket=[...document.querySelectorAll('#pkgList .card')].map(d=>({
     nama:d.querySelector('.p-nama').value, harga:d.querySelector('.p-harga').value,
