@@ -141,6 +141,27 @@ window.SITE_DATA = {
         "Konversi MP3, WAV, FLAC, dan lainnya"
       ],
       "gambar": "pf5"
+    },
+    {
+      "desc": "",
+      "coret": "",
+      "catatan": "",
+      "nama": "Ziee Clipper",
+      "ikon": "video",
+      "tag": "Windows",
+      "badge": "Trial gratis 7 hari",
+      "harga": "Rp 150.000",
+      "satuan": "sekali bayar · selamanya",
+      "unduhLabel": "Unduh gratis",
+      "unduh": "/unduh/clipper",
+      "waLabel": "Beli lisensi",
+      "wa": "Halo Ziee Media, saya ingin membeli lisensi Ziee Clipper. Kode perangkat saya: ",
+      "fitur": [
+        "Video panjang jadi klip pendek vertikal otomatis",
+        "Kamera ikut wajah + caption animasi per kata",
+        "Ringan di laptop biasa, ngebut di RTX"
+      ],
+      "gambar": "pf7"
     }
   ],
   "foto": {
@@ -150,6 +171,7 @@ window.SITE_DATA = {
     "pf4": "stems.jpg",
     "pf5": "audio-cleaner.jpg",
     "pf2": "lptq.jpg",
-    "svc1": "lptq.jpg"
+    "svc1": "lptq.jpg",
+    "pf7": "clipper.jpg"
   }
 };
