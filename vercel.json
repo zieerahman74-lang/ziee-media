@@ -49,6 +49,10 @@
     {
       "source": "/lisensi/v1/:path*",
       "destination": "https://zeemedia-lisensi.zieerahman74.workers.dev/v1/:path*"
+    },
+    {
+      "source": "/api/:path*",
+      "destination": "https://ziee-web.zieerahman74.workers.dev/api/:path*"
     }
   ]
 }

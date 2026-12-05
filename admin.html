@@ -58,6 +58,39 @@ textarea{min-height:80px;resize:vertical}
 .add:hover{border-color:var(--acc);color:var(--acc)}
 .note{font-size:12px;color:var(--mut);background:#0A0D0B;border-radius:10px;padding:12px 14px;margin-top:10px;line-height:1.7}
 .note b{color:var(--txt)}
+/* Pengunjung, komentar & asisten AI (data langsung dari server /api) */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.stat{background:#0A0D0B;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.stat small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.stat b{font-family:var(--fd);font-size:22px}
+@media(max-width:720px){.stats{grid-template-columns:1fr 1fr}}
+.chart{display:flex;align-items:flex-end;gap:3px;height:110px;background:#0A0D0B;border:1px solid var(--line);border-radius:12px;padding:12px 12px 22px;position:relative;margin-bottom:14px}
+.chart i{flex:1;background:var(--acc);border-radius:3px 3px 0 0;min-height:2px;opacity:.85}
+.chart i:hover{opacity:1}
+.chart span{position:absolute;bottom:4px;font-family:var(--fm);font-size:10px;color:var(--mut)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 10px}
+.tabs button{background:#0A0D0B;border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:6px 14px;cursor:pointer;font:inherit;font-size:12.5px}
+.tabs button.on{border-color:var(--acc);color:var(--acc)}
+.kom{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#0A0D0B}
+.kom-h{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px}
+.kom-h b{font-size:14px}
+.kom-h time{color:var(--mut);font-size:12px}
+.badge{font-family:var(--fm);font-size:10px;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:2px 7px;border:1px solid var(--line)}
+.badge.tampil{color:var(--acc);border-color:var(--acc)}
+.badge.tunggu{color:#F5B83D;border-color:#F5B83D}
+.badge.sembunyi{color:var(--mut)}
+.kom p{white-space:pre-line;overflow-wrap:anywhere;margin-top:6px}
+.kom .bls{border-left:3px solid var(--acc);padding-left:10px;color:var(--mut);font-size:13.5px}
+.kom .act{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.kom .act button{background:none;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:6px 11px;cursor:pointer;font:inherit;font-size:12.5px}
+.kom .act button:hover{border-color:var(--acc)}
+.kom .act button.merah{color:var(--red)}
+.kom .act button.merah:hover{border-color:var(--red)}
+.kom .balas{margin-top:8px;display:grid;gap:6px}
+.chatlog{font-size:13px;border-top:1px solid var(--line);padding:10px 0}
+.chatlog b{color:var(--txt)}
+.chatlog p{color:var(--mut);white-space:pre-line;overflow-wrap:anywhere}
+details summary{cursor:pointer;color:var(--acc);font-weight:600;margin-top:14px}
 </style>
 </head>
 <body>
@@ -76,6 +109,45 @@ textarea{min-height:80px;resize:vertical}
 
   <h1>Admin <b>Ziee Media</b></h1>
   <p class="sub">Ubah konten → unduh <code style="color:var(--acc)">site-data.js</code> → upload ke GitHub (Add file → Upload files → Commit). Website berubah otomatis.</p>
+
+  <div class="card" id="srvCard">
+    <h2>▣ Pengunjung, Komentar &amp; Asisten AI</h2>
+    <div id="srvLogin">
+      <label>Token admin server (ada di file RAHASIA-WEB.json di komputer Anda)</label>
+      <div style="display:flex;gap:8px"><input type="password" id="srvToken" autocomplete="off" placeholder="Tempel token admin"><button class="btn" id="srvMasuk" type="button">Hubungkan</button></div>
+      <p class="msg" id="srvMsg"></p>
+      <div class="note">Bagian ini membaca data langsung dari server, tidak perlu unduh/upload file. Token hanya disimpan di browser ini.</div>
+    </div>
+    <div id="srvIsi" hidden>
+      <div class="stats">
+        <div class="stat"><small>Total pengunjung</small><b id="stTotal">0</b></div>
+        <div class="stat"><small>Pengunjung hari ini</small><b id="stHari">0</b></div>
+        <div class="stat"><small>Kemarin</small><b id="stKemarin">0</b></div>
+        <div class="stat"><small>Halaman dibuka hari ini</small><b id="stTayang">0</b></div>
+        <div class="stat"><small>Pertanyaan AI hari ini</small><b id="stChat">0</b></div>
+        <div class="stat"><small>Komentar menunggu</small><b id="stTunggu">0</b></div>
+      </div>
+      <label>Pengunjung unik per hari (30 hari terakhir, WITA)</label>
+      <div class="chart" id="srvChart"></div>
+      <div class="grid2">
+        <div><label>Angka pengunjung di website</label><select data-set="counter_publik"><option value="0">Sembunyikan (hanya admin)</option><option value="1">Tampilkan di bagian bawah website</option></select></div>
+        <div><label>Moderasi komentar</label><select data-set="moderasi"><option value="otomatis">Otomatis: lolos filter langsung tampil</option><option value="manual">Manual: semua menunggu persetujuan</option></select></div>
+        <div><label>Asisten AI (chat)</label><select data-set="ai_chat"><option value="1">Aktif</option><option value="0">Mati (arahkan ke WhatsApp)</option></select></div>
+        <div><label>AI membalas komentar otomatis</label><select data-set="ai_komentar"><option value="1">Aktif</option><option value="0">Mati</option></select></div>
+      </div>
+      <p class="msg" id="srvSetMsg"></p>
+      <div class="tabs" id="komTabs">
+        <button type="button" data-st="tunggu" class="on">Menunggu</button><button type="button" data-st="tampil">Tampil</button>
+        <button type="button" data-st="sembunyi">Disembunyikan</button><button type="button" data-st="semua">Semua</button>
+      </div>
+      <div id="komAdmin"></div>
+      <details id="chatBox"><summary>Pertanyaan terakhir ke asisten AI (100 terbaru)</summary><div id="chatAdmin"></div></details>
+      <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+        <button class="btn ghost" type="button" id="srvMuat">↻ Muat ulang data</button>
+        <button class="btn ghost" type="button" id="srvKeluar">Lupakan token di browser ini</button>
+      </div>
+    </div>
+  </div>
 
   <div class="card">
     <h2>▣ Kontak</h2>
@@ -345,6 +417,132 @@ function unduh(){
   a.download='site-data.js'; a.click();
   alert('File site-data.js terunduh.\n\nLangkah terakhir:\n1. Buka repo GitHub\n2. Add file → Upload files\n3. Pilih site-data.js\n4. Commit changes\n\nWebsite berubah otomatis dalam ±1 menit.');
 }
+</script>
+<script>
+/* Panel server: statistik pengunjung, moderasi komentar, setelan AI. Butuh token admin server. */
+(() => {
+  const API = '/api';
+  const $ = id => document.getElementById(id);
+  const fmt = n => Number(n || 0).toLocaleString('id-ID');
+  const el = (tag, cls, teks) => { const e = document.createElement(tag); if (cls) e.className = cls; if (teks != null) e.textContent = teks; return e; };
+  const tgl = t => new Date(t).toLocaleString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  let token = '';
+  try { token = localStorage.getItem('zm-admin-token') || ''; } catch (e) {}
+  let filter = 'tunggu';
+
+  function req(p, body) {
+    const opt = { cache: 'no-store', headers: { authorization: `Bearer ${token}` } };
+    if (body) { opt.method = 'POST'; opt.headers['content-type'] = 'application/json'; opt.body = JSON.stringify(body); }
+    return fetch(API + p, opt).then(async r => {
+      const j = await r.json().catch(() => ({ ok: false, pesan: `Server tidak merespons (${r.status}). Pastikan server sudah dipasang.` }));
+      if (!r.ok || !j.ok) { const e = new Error(j.pesan || `Galat ${r.status}`); e.status = r.status; throw e; }
+      return j;
+    });
+  }
+
+  function ringkasan() {
+    return req('/admin/ringkasan').then(d => {
+      $('stTotal').textContent = fmt(d.total); $('stHari').textContent = fmt(d.hariIni); $('stKemarin').textContent = fmt(d.kemarin);
+      $('stTayang').textContent = fmt(d.tayangHariIni); $('stChat').textContent = fmt(d.chatHariIni); $('stTunggu').textContent = fmt(d.komentar.tunggu);
+      document.querySelectorAll('[data-set]').forEach(s => { s.value = d.setelan[s.dataset.set]; });
+      const peta = Object.fromEntries((d.harian || []).map(h => [h.hari, h]));
+      const chart = $('srvChart'); chart.textContent = '';
+      const hari = []; for (let i = 29; i >= 0; i--) hari.push(new Date(Date.now() + 8 * 3600e3 - i * 86400e3).toISOString().slice(0, 10));
+      const maks = Math.max(1, ...hari.map(h => (peta[h] || {}).unik || 0));
+      hari.forEach(h => { const v = (peta[h] || {}).unik || 0; const b = el('i'); b.style.height = `${(v / maks) * 100}%`; b.title = `${h}: ${fmt(v)} pengunjung, ${fmt((peta[h] || {}).tayang)} halaman`; chart.appendChild(b); });
+      const kiri = el('span', '', hari[0].slice(5)); kiri.style.left = '12px';
+      const kanan = el('span', '', `hari ini · puncak ${fmt(maks)}`); kanan.style.right = '12px';
+      chart.append(kiri, kanan);
+    });
+  }
+
+  function barisKomentar(k) {
+    const box = el('div', 'kom');
+    const h = el('div', 'kom-h');
+    h.append(el('b', '', k.nama), el('span', `badge ${k.status}`, k.status === 'tunggu' ? 'menunggu' : k.status), el('time', '', tgl(k.dibuat)));
+    if (k.alasan) h.append(el('span', 'badge', k.alasan));
+    box.append(h, el('p', '', k.isi));
+    if (k.balasan) box.append(el('p', 'bls', `${k.balasan_oleh === 'ai' ? 'Balasan AI' : 'Balasan admin'}: ${k.balasan}`));
+    const act = el('div', 'act');
+    const aksi = (label, data, cls, tanya) => {
+      const b = el('button', cls || '', label); b.type = 'button';
+      b.onclick = () => {
+        if (tanya && !confirm(tanya)) return;
+        b.disabled = true; b.textContent = 'Memproses…';
+        req('/admin/komentar', { id: k.id, ...data }).then(() => Promise.all([daftar(), ringkasan()])).catch(e => { alert(e.message); b.disabled = false; b.textContent = label; });
+      };
+      act.append(b);
+    };
+    if (k.status !== 'tampil') aksi('✓ Tampilkan', { aksi: 'tampil' });
+    if (k.status === 'tampil') aksi('Sembunyikan', { aksi: 'sembunyi' });
+    const bBalas = el('button', '', k.balasan ? '✎ Ubah balasan' : '✎ Balas'); bBalas.type = 'button';
+    bBalas.onclick = () => {
+      if (box.querySelector('.balas')) return;
+      const f = el('div', 'balas'); const t = el('textarea'); t.maxLength = 800; t.value = k.balasan || ''; t.placeholder = 'Tulis balasan (kosongkan untuk menghapus balasan)';
+      const s = el('button', 'btn', 'Simpan balasan'); s.type = 'button';
+      s.onclick = () => { s.disabled = true; req('/admin/komentar', { id: k.id, aksi: 'balas', balasan: t.value }).then(daftar).catch(e => { alert(e.message); s.disabled = false; }); };
+      f.append(t, s); box.append(f); t.focus();
+    };
+    act.append(bBalas);
+    if (k.status === 'tampil') aksi('↻ Balas ulang dengan AI', { aksi: 'balas-ai' });
+    aksi('Hapus', { aksi: 'hapus' }, 'merah', `Hapus permanen komentar dari "${k.nama}"? Tidak bisa dibatalkan.`);
+    box.append(act);
+    return box;
+  }
+
+  function daftar() {
+    return req(`/admin/komentar?status=${filter}`).then(d => {
+      const w = $('komAdmin'); w.textContent = '';
+      if (!d.komentar.length) w.append(el('p', 'note', 'Tidak ada komentar di sini.'));
+      d.komentar.forEach(k => w.append(barisKomentar(k)));
+    });
+  }
+
+  function chatLog() {
+    return req('/admin/chat').then(d => {
+      const w = $('chatAdmin'); w.textContent = '';
+      if (!d.chat.length) w.append(el('p', 'note', 'Belum ada pertanyaan.'));
+      d.chat.forEach(c => {
+        const r = el('div', 'chatlog');
+        r.append(el('b', '', `${tgl(c.waktu)} · ${c.pertanyaan}`), el('p', '', c.jawaban));
+        w.append(r);
+      });
+    });
+  }
+
+  function muatSemua() {
+    $('srvMsg').textContent = 'Menghubungkan…';
+    return Promise.all([ringkasan(), daftar()]).then(() => {
+      $('srvLogin').hidden = true; $('srvIsi').hidden = false; $('srvMsg').textContent = '';
+      if ($('chatBox').open) chatLog();
+    }).catch(e => {
+      $('srvLogin').hidden = false; $('srvIsi').hidden = true;
+      $('srvMsg').textContent = e.status === 401 ? 'Token salah.' : e.message;
+    });
+  }
+
+  $('srvMasuk').onclick = () => {
+    token = $('srvToken').value.trim();
+    if (!token) { $('srvMsg').textContent = 'Tempel token admin dulu.'; return; }
+    muatSemua().then(() => { if (!$('srvIsi').hidden) try { localStorage.setItem('zm-admin-token', token); } catch (e) {} });
+  };
+  $('srvToken').addEventListener('keydown', e => { if (e.key === 'Enter') $('srvMasuk').click(); });
+  $('srvMuat').onclick = muatSemua;
+  $('srvKeluar').onclick = () => { try { localStorage.removeItem('zm-admin-token'); } catch (e) {} token = ''; $('srvToken').value = ''; $('srvIsi').hidden = true; $('srvLogin').hidden = false; };
+  $('chatBox').addEventListener('toggle', () => { if ($('chatBox').open) chatLog().catch(e => alert(e.message)); });
+  $('komTabs').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    filter = b.dataset.st; document.querySelectorAll('#komTabs button').forEach(x => x.classList.toggle('on', x === b));
+    daftar().catch(e2 => alert(e2.message));
+  });
+  document.querySelectorAll('[data-set]').forEach(s => s.addEventListener('change', () => {
+    $('srvSetMsg').className = 'msg'; $('srvSetMsg').textContent = 'Menyimpan…';
+    req('/admin/setelan', { kunci: s.dataset.set, nilai: s.value })
+      .then(() => { $('srvSetMsg').className = 'msg ok'; $('srvSetMsg').textContent = 'Setelan tersimpan, langsung berlaku di website.'; })
+      .catch(e => { $('srvSetMsg').className = 'msg'; $('srvSetMsg').textContent = e.message; ringkasan().catch(() => {}); });
+  }));
+  if (token) muatSemua();
+})();
 </script>
 </body>
 </html>

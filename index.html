@@ -524,6 +524,73 @@ html[data-theme="ungu"]{--acc:#7C3AED;--acc-d:#6D28D9;--acc-hi:#A78BFA;--acc-rgb
   .apps-note{flex-direction:column;align-items:stretch;text-align:left}.apps-note .btn{justify-content:center}
   .pay-list,.qr-side p.pay-hint{width:100%;max-width:none}
   .s-title{font-size:24px}}
+/* ===== Ulasan pengguna, penghitung pengunjung, dan asisten AI (data dari /api) ===== */
+.kom-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(18px,3vw,32px);align-items:start}
+.kom-form,.kom-item{background:var(--glass,#fff);border:1px solid var(--glass-line,var(--line));box-shadow:var(--glass-sh,var(--sh));border-radius:var(--r)}
+.kom-form{padding:clamp(18px,2.4vw,26px);display:grid;gap:12px;position:sticky;top:calc(var(--head-h) + var(--mq-h) + 16px)}
+.kom-form h3{font-family:var(--fd);font-size:18px;font-weight:700;letter-spacing:-.02em}
+.kom-form label{display:grid;gap:5px;font-size:12.5px;font-weight:600;color:var(--mut)}
+.kom-form input,.kom-form textarea{width:100%;font:inherit;font-size:14px;color:var(--ink);background:rgba(255,255,255,.85);
+  border:1px solid var(--line);border-radius:12px;padding:11px 13px;outline:none;transition:border-color .2s}
+.kom-form textarea{min-height:110px;resize:vertical}
+.kom-form input:focus,.kom-form textarea:focus{border-color:var(--acc)}
+.kom-form .btn{justify-self:start}
+.kom-hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.kom-note{font-size:12px;color:var(--mut)}
+.kom-msg{font-size:13px;font-weight:600;min-height:1.2em}
+.kom-msg.ok{color:#057A55}.kom-msg.err{color:#DC2626}
+.kom-col{display:grid;gap:12px}
+.kom-list{display:grid;gap:12px}
+.kom-item{padding:16px 18px}
+.kom-top{display:flex;align-items:center;gap:10px}
+.kom-av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none;font-weight:700;color:#fff;
+  background:linear-gradient(160deg,var(--acc-hi,var(--acc)),var(--acc-d))}
+.kom-top b{font-size:14.5px;overflow-wrap:anywhere}
+.kom-top time{font-size:12px;color:var(--mut);margin-left:auto;white-space:nowrap}
+.kom-isi{margin-top:8px;white-space:pre-line;overflow-wrap:anywhere;font-size:14.5px}
+.kom-bls{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--acc-t);border-left:3px solid var(--acc);font-size:14px}
+.kom-bls p{white-space:pre-line;overflow-wrap:anywhere}
+.kom-bls small{display:flex;gap:6px;align-items:center;font-weight:700;font-size:12px;color:var(--acc-d);margin-bottom:4px}
+.kom-bls a,.ai-m a{color:var(--acc-d);text-decoration:underline;font-weight:600}
+.kom-tag{font-family:var(--fm);font-size:10px;letter-spacing:.08em;padding:1px 6px;border-radius:6px;background:var(--acc);color:#fff}
+.kom-empty{color:var(--mut);font-size:14px;padding:18px;text-align:center}
+.kom-more{justify-self:center}
+.visit-pub{margin-top:10px;font-family:var(--fm);font-size:11px;letter-spacing:.06em;color:rgba(255,255,255,.55)}
+@media (max-width:900px){.kom-grid{grid-template-columns:1fr}.kom-form{position:static}}
+.ai-fab{position:fixed;right:clamp(14px,2.5vw,24px);bottom:calc(clamp(14px,2.5vw,24px) + 68px);z-index:91;display:flex;align-items:center;gap:8px;
+  height:48px;padding:0 16px 0 12px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;font-size:13.5px;
+  box-shadow:0 12px 28px rgba(12,15,13,.3);transition:transform .2s}
+.ai-fab:hover{transform:translateY(-2px)}
+.ai-fab .ic{width:20px;height:20px}
+.ai-fab[hidden]{display:none}
+.ai-dot{width:8px;height:8px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 3px rgba(34,197,94,.25);flex:none}
+.ai-box{position:fixed;right:clamp(10px,2.5vw,24px);bottom:clamp(10px,2.5vw,24px);z-index:420;width:min(390px,calc(100vw - 20px));
+  height:min(600px,calc(100vh - 20px));height:min(600px,calc(100dvh - 20px));display:none;flex-direction:column;background:var(--card);
+  border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh-lg);overflow:hidden}
+.ai-box.open{display:flex}
+.ai-head{display:flex;align-items:center;gap:10px;padding:14px 16px;background:var(--ink);color:#fff}
+.ai-head b{display:block;font-size:14.5px}
+.ai-head small{display:block;font-size:11.5px;opacity:.7}
+.ai-x{margin-left:auto;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:16px;color:#fff;background:rgba(255,255,255,.1)}
+.ai-log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.ai-m{max-width:88%;padding:10px 13px;border-radius:14px;font-size:14px;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere}
+.ai-m.ai{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:4px}
+.ai-m.saya{align-self:flex-end;background:var(--acc);color:#fff;border-bottom-right-radius:4px}
+.ai-m.wait{color:var(--mut);font-style:italic}
+.ai-chips{display:flex;gap:6px;flex-wrap:wrap;padding:8px 14px 2px;background:var(--bg)}
+.ai-chips[hidden]{display:none}
+.ai-chips button{font-size:12.5px;font-weight:600;padding:6px 11px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.ai-chips button:hover{border-color:var(--acc);color:var(--acc-d)}
+.ai-form{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line);background:var(--card)}
+.ai-form textarea{flex:1;resize:none;font:inherit;font-size:14px;color:var(--ink);border:1px solid var(--line);border-radius:12px;
+  padding:10px 12px;height:44px;outline:none;background:var(--card)}
+.ai-form textarea:focus{border-color:var(--acc)}
+.ai-form button{width:44px;height:44px;border-radius:12px;background:var(--acc);color:#fff;display:grid;place-items:center;flex:none}
+.ai-form button:disabled{opacity:.5}
+.ai-form .ic{width:18px;height:18px}
+.ai-foot{font-size:11px;color:var(--mut);text-align:center;padding:0 12px 10px;background:var(--card)}
+@media (max-width:640px){.ai-fab{width:48px;padding:0;justify-content:center}.ai-fab span:not(.ai-dot){display:none}
+  .ai-fab .ai-dot{position:absolute;top:7px;right:7px}}
 </style>
 </head>
 <body>
@@ -797,6 +864,28 @@ html[data-theme="ungu"]{--acc:#7C3AED;--acc-d:#6D28D9;--acc-hi:#A78BFA;--acc-rgb
     </div>
   </section>
 
+  <section id="komentar" hidden>
+    <div class="wrap">
+      <div class="s-head" data-io><p class="s-kicker">Ulasan &amp; Pertanyaan</p><h2 class="s-title">Apa kata pengguna Ziee Media?</h2>
+        <p class="s-lead">Tulis pengalaman atau pertanyaan Anda tentang aplikasi kami. Pertanyaan dibalas oleh asisten AI dan admin Ziee Media.</p></div>
+      <div class="kom-grid">
+        <form class="kom-form" id="komForm" novalidate>
+          <h3>Tulis komentar</h3>
+          <label>Nama<input id="komNama" maxlength="40" autocomplete="name" placeholder="Nama Anda"></label>
+          <label>Komentar<textarea id="komIsi" maxlength="800" placeholder="Bagikan pengalaman atau ajukan pertanyaan…"></textarea></label>
+          <label class="kom-hp" aria-hidden="true">Situs web<input id="komSitus" tabindex="-1" autocomplete="off"></label>
+          <button class="btn" type="submit">Kirim komentar</button>
+          <p class="kom-msg" id="komMsg" role="status" aria-live="polite"></p>
+          <p class="kom-note">Mohon tanpa tautan atau nomor telepon. Komentar yang tidak pantas akan dihapus.</p>
+        </form>
+        <div class="kom-col">
+          <div class="kom-list" id="komList"><p class="kom-empty">Memuat komentar…</p></div>
+          <button class="btn sm ghost kom-more" id="komMore" type="button" hidden>Muat komentar lainnya</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="kontak">
     <div class="wrap">
       <div class="cta" data-io>
@@ -844,6 +933,7 @@ html[data-theme="ungu"]{--acc:#7C3AED;--acc-d:#6D28D9;--acc-hi:#A78BFA;--acc-rgb
       </a>
       <p>Studio pengembangan aplikasi: jasa pembuatan aplikasi Android, aplikasi Windows, dan website, serta aplikasi siap pakai untuk kreator dan bisnis.</p>
       <span class="f-status"><i></i>Menerima Proyek Baru</span>
+      <p class="visit-pub" id="visitPub" hidden></p>
     </div>
   </div>
   <div class="wrap f-soc">
@@ -1066,6 +1156,164 @@ html[data-theme="ungu"]{--acc:#7C3AED;--acc-d:#6D28D9;--acc-hi:#A78BFA;--acc-rgb
 
   applyData();
   $('#year').textContent = new Date().getFullYear();
+})();
+</script>
+<button class="ai-fab" id="aiFab" type="button" hidden aria-controls="aiBox" aria-expanded="false" aria-label="Tanya asisten AI">
+  <span class="ai-dot"></span><svg class="ic"><use href="#t-chat"/></svg><span>Tanya AI</span>
+</button>
+<div class="ai-box" id="aiBox" role="dialog" aria-label="Asisten Ziee Media">
+  <div class="ai-head"><span class="ai-dot"></span><div><b>Asisten Ziee Media</b><small>AI · menjawab dari info di website ini</small></div>
+    <button class="ai-x" id="aiX" type="button" aria-label="Tutup chat">✕</button></div>
+  <div class="ai-log" id="aiLog" aria-live="polite"></div>
+  <div class="ai-chips" id="aiChips">
+    <button type="button">Berapa harga aplikasinya?</button><button type="button">Cara beli lisensi</button>
+    <button type="button">Cara unduh &amp; coba gratis</button><button type="button">Saya mau pesan aplikasi</button>
+  </div>
+  <form class="ai-form" id="aiForm"><textarea id="aiIn" rows="1" maxlength="600" placeholder="Tulis pertanyaan…" aria-label="Pertanyaan"></textarea>
+    <button type="submit" id="aiSend" aria-label="Kirim pertanyaan"><svg class="ic"><use href="#i-arr"/></svg></button></form>
+  <p class="ai-foot">Jawaban AI bisa keliru. Untuk kepastian, hubungi WhatsApp kami.</p>
+</div>
+
+<script>
+/* Ulasan, penghitung pengunjung, dan asisten AI. Server: /api (Cloudflare Worker ziee-web).
+   Jika server belum terpasang, bagian komentar & tombol AI tetap tersembunyi. */
+(() => {
+  const API = '/api';
+  const $ = s => document.querySelector(s);
+  const fmt = n => Number(n || 0).toLocaleString('id-ID');
+  const get = p => fetch(API + p, { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  const post = (p, data) => fetch(API + p, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) })
+    .then(r => r.json().catch(() => ({ ok: false, pesan: 'Server sedang bermasalah. Coba lagi nanti.' })));
+
+  /* --- Penghitung pengunjung: id acak per browser, tanpa data pribadi --- */
+  const idAcak = () => { const a = new Uint8Array(16); crypto.getRandomValues(a); return Array.from(a, b => b.toString(16).padStart(2, '0')).join(''); };
+  let vid = '';
+  try { vid = localStorage.getItem('zm-vid') || ''; if (!/^[a-z0-9]{16,40}$/.test(vid)) { vid = idAcak(); localStorage.setItem('zm-vid', vid); } } catch (e) { vid = idAcak(); }
+  post('/kunjungan', { vid }).catch(() => {});
+  get('/statistik').then(s => {
+    if (!s || !s.aktif) return;
+    const el = $('#visitPub'); if (!el) return;
+    el.textContent = `${fmt(s.total)} pengunjung · ${fmt(s.hariIni)} hari ini`; el.hidden = false;
+  }).catch(() => {});
+
+  /* --- Teks aman: tautan hanya untuk domain tepercaya, sisanya teks biasa --- */
+  const HOST_OK = new Set(['wa.me', 'api.whatsapp.com', 'zieemediastudio.com', 'www.zieemediastudio.com', 'instagram.com', 'www.instagram.com',
+    'www.tiktok.com', 'play.google.com', 'github.com', location.host]);
+  function isiTeks(el, teks) {
+    el.textContent = '';
+    String(teks || '').split(/(https?:\/\/[^\s<>"']+)/g).forEach((bag, i) => {
+      if (i % 2 === 0) { if (bag) el.appendChild(document.createTextNode(bag)); return; }
+      let url = bag, ekor = '';
+      while (/[.,;:!?)\]]$/.test(url)) { ekor = url.slice(-1) + ekor; url = url.slice(0, -1); }
+      let u = null; try { u = new URL(url); } catch (e) {}
+      if (u && HOST_OK.has(u.host)) {
+        const a = document.createElement('a');
+        a.href = u.href; a.target = '_blank'; a.rel = 'noopener nofollow';
+        a.textContent = u.host === 'wa.me' || u.host === 'api.whatsapp.com' ? 'Chat WhatsApp Ziee Media' : (u.host + u.pathname).replace(/\/$/, '');
+        el.appendChild(a);
+      } else el.appendChild(document.createTextNode(url));
+      if (ekor) el.appendChild(document.createTextNode(ekor));
+    });
+  }
+
+  /* --- Komentar --- */
+  const sec = $('#komentar'), list = $('#komList'), form = $('#komForm'), msg = $('#komMsg'), more = $('#komMore');
+  const mulai = Date.now();
+  let palingLama = 0;
+  try { const n = localStorage.getItem('zm-nama'); if (n) $('#komNama').value = n; } catch (e) {}
+  const waktu = t => {
+    const d = (Date.now() - t) / 1000;
+    if (d < 60) return 'baru saja';
+    if (d < 3600) return `${Math.floor(d / 60)} menit lalu`;
+    if (d < 86400) return `${Math.floor(d / 3600)} jam lalu`;
+    if (d < 86400 * 30) return `${Math.floor(d / 86400)} hari lalu`;
+    return new Date(t).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+  };
+  const buat = (tag, cls, teks) => { const el = document.createElement(tag); if (cls) el.className = cls; if (teks != null) el.textContent = teks; return el; };
+  function kartu(k) {
+    const el = buat('article', 'kom-item');
+    const top = buat('div', 'kom-top');
+    const tm = buat('time', '', waktu(k.dibuat)); tm.dateTime = new Date(k.dibuat).toISOString();
+    top.append(buat('span', 'kom-av', (String(k.nama).trim()[0] || '?').toUpperCase()), buat('b', '', k.nama), tm);
+    el.append(top, buat('p', 'kom-isi', k.isi));
+    if (k.balasan) {
+      const b = buat('div', 'kom-bls'), s = buat('small', '', 'Balasan Ziee Media'), p = buat('p');
+      if (k.balasan_oleh === 'ai') s.appendChild(buat('span', 'kom-tag', 'AI'));
+      isiTeks(p, k.balasan); b.append(s, p); el.appendChild(b);
+    }
+    return el;
+  }
+  function muat(lagi) {
+    return get('/komentar' + (lagi && palingLama ? `?sebelum=${palingLama}` : '')).then(d => {
+      const daftar = d.komentar || [];
+      if (!lagi) list.textContent = '';
+      daftar.forEach(k => list.appendChild(kartu(k)));
+      if (daftar.length) palingLama = daftar[daftar.length - 1].id;
+      more.hidden = !daftar.length || list.querySelectorAll('.kom-item').length >= (d.jumlah || 0);
+      if (!list.children.length) list.appendChild(buat('p', 'kom-empty', 'Belum ada komentar. Jadilah yang pertama!'));
+      return d;
+    });
+  }
+  more.addEventListener('click', () => { more.disabled = true; muat(true).catch(() => {}).finally(() => { more.disabled = false; }); });
+  const pesan = (t, cls) => { msg.textContent = t; msg.className = `kom-msg ${cls || ''}`; };
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const nama = $('#komNama').value.trim(), isi = $('#komIsi').value.trim();
+    if (nama.length < 2) return pesan('Isi nama minimal 2 huruf.', 'err');
+    if (isi.length < 3) return pesan('Komentar masih kosong.', 'err');
+    const btn = form.querySelector('button[type=submit]');
+    btn.disabled = true; pesan('Mengirim…');
+    post('/komentar', { nama, isi, situs: $('#komSitus').value, lama: Date.now() - mulai }).then(r => {
+      if (!r.ok) return pesan(r.pesan || 'Komentar gagal dikirim.', 'err');
+      pesan(r.pesan || 'Terima kasih!', 'ok');
+      $('#komIsi').value = '';
+      try { localStorage.setItem('zm-nama', nama); } catch (e) {}
+      if (r.komentar) {
+        const kosong = list.querySelector('.kom-empty'); if (kosong) kosong.remove();
+        list.prepend(kartu(r.komentar));
+        setTimeout(() => muat(false).catch(() => {}), 9000); // ambil balasan AI
+      }
+    }).catch(() => pesan('Koneksi bermasalah. Coba lagi.', 'err')).finally(() => { btn.disabled = false; });
+  });
+
+  /* --- Asisten AI --- */
+  const fab = $('#aiFab'), box = $('#aiBox'), log = $('#aiLog'), inp = $('#aiIn'), kirimBtn = $('#aiSend'), chips = $('#aiChips');
+  const SAPA = 'Halo! Saya asisten AI Ziee Media. Silakan tanya soal aplikasi, harga, cara unduh, cara beli lisensi, atau pemesanan aplikasi.';
+  let siap = false, sibuk = false, riwayat = [];
+  try { riwayat = JSON.parse(sessionStorage.getItem('zm-ai') || '[]'); if (!Array.isArray(riwayat)) riwayat = []; } catch (e) {}
+  const simpan = () => { riwayat = riwayat.slice(-20); try { sessionStorage.setItem('zm-ai', JSON.stringify(riwayat)); } catch (e) {} };
+  function gelembung(dari, teks, cls) {
+    const m = buat('div', `ai-m ${dari === 'saya' ? 'saya' : 'ai'}${cls ? ` ${cls}` : ''}`);
+    if (dari === 'saya') m.textContent = teks; else isiTeks(m, teks);
+    log.appendChild(m); log.scrollTop = log.scrollHeight; return m;
+  }
+  function render() { log.textContent = ''; gelembung('ai', SAPA); riwayat.forEach(m => gelembung(m.dari, m.teks)); chips.hidden = riwayat.length > 0; }
+  function buka(v) {
+    box.classList.toggle('open', v); fab.setAttribute('aria-expanded', String(v)); fab.hidden = v || !siap;
+    if (v) { render(); setTimeout(() => inp.focus(), 50); } else fab.focus();
+  }
+  fab.addEventListener('click', () => buka(true));
+  $('#aiX').addEventListener('click', () => buka(false));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && box.classList.contains('open')) buka(false); });
+  function kirim(teks) {
+    teks = String(teks || '').trim().slice(0, 600);
+    if (!teks || sibuk) return;
+    sibuk = true; kirimBtn.disabled = true; chips.hidden = true;
+    riwayat.push({ dari: 'saya', teks }); gelembung('saya', teks); inp.value = '';
+    const tunggu = gelembung('ai', 'Sedang mengetik…', 'wait');
+    post('/chat', { riwayat: riwayat.slice(-8) }).then(r => {
+      tunggu.remove();
+      if (r.ok && r.balasan) { riwayat.push({ dari: 'ai', teks: r.balasan }); gelembung('ai', r.balasan); }
+      else { riwayat.pop(); gelembung('ai', r.pesan || 'Maaf, terjadi kendala. Coba lagi sebentar lagi.'); }
+      simpan();
+    }).catch(() => { tunggu.remove(); riwayat.pop(); gelembung('ai', 'Koneksi bermasalah. Coba lagi sebentar lagi.'); })
+      .finally(() => { sibuk = false; kirimBtn.disabled = false; inp.focus(); });
+  }
+  $('#aiForm').addEventListener('submit', e => { e.preventDefault(); kirim(inp.value); });
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); kirim(inp.value); } });
+  chips.addEventListener('click', e => { const b = e.target.closest('button'); if (b) kirim(b.textContent); });
+
+  muat(false).then(() => { sec.hidden = false; siap = true; fab.hidden = box.classList.contains('open'); }).catch(() => {});
 })();
 </script>
 </body>
