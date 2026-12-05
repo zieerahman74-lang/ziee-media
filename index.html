@@ -57,7 +57,7 @@
   }
 }
 </script>
-<script>try{var t=localStorage.getItem('zm-theme');if(t&&t!=='biru')document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{var t=localStorage.getItem('zm-theme');if(t&&t!=='biru')document.documentElement.dataset.theme=t;var m=localStorage.getItem('zm-mode');if(m==='malam'||(!m&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.mode='malam'}catch(e){}</script>
 <style>
 :root{
   --bg:#EEF2F8; --ink:#0C0F0D; --mut:#5A605B;
@@ -558,7 +558,7 @@ html[data-theme="ungu"]{--acc:#7C3AED;--acc-d:#6D28D9;--acc-hi:#A78BFA;--acc-rgb
 .visit-pub{margin-top:10px;font-family:var(--fm);font-size:11px;letter-spacing:.06em;color:rgba(255,255,255,.55)}
 @media (max-width:900px){.kom-grid{grid-template-columns:1fr}.kom-form{position:static}}
 /* Tombol asisten AI: robot beranimasi + gelembung sapaan */
-.ai-fab{position:fixed;right:clamp(14px,2.5vw,24px);bottom:calc(clamp(14px,2.5vw,24px) + 70px);z-index:91;display:flex;align-items:center;gap:12px;
+.ai-fab{position:fixed;right:clamp(14px,2.5vw,24px);bottom:clamp(14px,2.5vw,24px);z-index:91;display:flex;align-items:center;gap:12px;
   height:68px;padding:6px 22px 6px 6px;border-radius:999px;color:#fff;text-align:left;
   background:linear-gradient(135deg,#161a22,#252b38);border:1px solid rgba(255,255,255,.12);
   box-shadow:0 18px 40px -12px rgba(var(--acc-rgb),.65),0 8px 20px rgba(12,15,13,.25);
@@ -579,7 +579,7 @@ html[data-theme="ungu"]{--acc:#7C3AED;--acc-d:#6D28D9;--acc-hi:#A78BFA;--acc-rgb
 .ai-bot .tangan{transform-box:fill-box;transform-origin:20% 90%;animation:ai-lambai 4.5s ease-in-out infinite}
 .ai-fab:hover .ai-bot svg{animation-duration:1.2s}
 .ai-dot{width:8px;height:8px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 3px rgba(34,197,94,.25);flex:none;animation:ai-nyala 1.4s ease-in-out infinite alternate}
-.ai-tip{position:fixed;right:clamp(14px,2.5vw,24px);bottom:calc(clamp(14px,2.5vw,24px) + 150px);z-index:92;width:min(270px,calc(100vw - 28px));
+.ai-tip{position:fixed;right:clamp(14px,2.5vw,24px);bottom:calc(clamp(14px,2.5vw,24px) + 80px);z-index:92;width:min(270px,calc(100vw - 28px));
   background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px 18px 6px 18px;padding:14px 34px 14px 16px;
   box-shadow:0 18px 40px -14px rgba(20,30,60,.45);font-size:13.5px;line-height:1.5;cursor:pointer;animation:ai-pop .5s var(--ease) both}
 .ai-tip[hidden]{display:none}
@@ -630,7 +630,7 @@ html[data-theme="ungu"]{--acc:#7C3AED;--acc-d:#6D28D9;--acc-hi:#A78BFA;--acc-rgb
 .ai-form .ic{width:18px;height:18px}
 .ai-foot{font-size:11px;color:var(--mut);text-align:center;padding:0 12px 10px;background:var(--card)}
 @media (max-width:640px){.ai-fab{height:62px;padding:4px 16px 4px 4px;gap:9px}.ai-fab>.ai-bot{width:54px;height:54px}
-  .ai-lbl b{font-size:14px}.ai-tip{bottom:calc(clamp(14px,2.5vw,24px) + 142px)}}
+  .ai-lbl b{font-size:14px}.ai-tip{bottom:calc(clamp(14px,2.5vw,24px) + 72px)}}
 
 /* ===== Tampilan v2: menu yang menjual, pita promo, hero dua kolom, ulasan berbintang ===== */
 @media(min-width:1280px){.hero .wrap{max-width:1240px}}
@@ -794,6 +794,80 @@ html[data-theme="ungu"]{--acc:#7C3AED;--acc-d:#6D28D9;--acc-hi:#A78BFA;--acc-rgb
 @media (max-width:900px){.nav-links .nav-dd-btn .chev{display:none}}
 .bintang-field{border:0;padding:0;margin:0;min-width:0}
 .bintang-field legend{font-size:12.5px;font-weight:600;color:var(--mut);padding:0;margin-bottom:2px}
+
+/* ===== Footer minimalis ===== */
+.f-main{display:grid;grid-template-columns:minmax(0,1.3fr) auto auto;gap:clamp(20px,4vw,56px);align-items:center;padding-block:clamp(30px,4vw,44px)}
+.f-brand p{margin-top:12px;line-height:1.65;max-width:46ch}
+.f-links{display:flex;flex-wrap:wrap;gap:6px 22px}
+.f-links a{color:rgba(255,255,255,.7);font-weight:600;font-size:13.5px;transition:color .2s}
+.f-links a:hover{color:#fff}
+.f-soc-row{gap:8px}
+.f-soc-row a{width:40px;height:40px;padding:0;justify-content:center;border-radius:12px}
+.f-soc-row .ic{width:17px;height:17px}
+.f-bottom{align-items:center;justify-content:flex-start;gap:14px 24px;padding-block:14px 18px;font-family:var(--fb);letter-spacing:0;font-size:12.5px}
+footer .theme-pick{position:static;background:rgba(255,255,255,.06);border-color:var(--line-d);box-shadow:none;padding:5px 9px}
+footer .theme-pick span{color:rgba(255,255,255,.5);display:inline}
+footer .theme-pick button{border-color:#1b2029;width:18px;height:18px}
+footer .theme-pick button[aria-pressed="true"]{box-shadow:0 0 0 2px #fff}
+@media (max-width:900px){.f-main{grid-template-columns:1fr;gap:18px}}
+@media (max-width:640px){footer{padding-bottom:84px}}
+
+/* ===== Ulasan kosong ===== */
+.kom-more[hidden],[hidden].btn{display:none}
+.kom-kosong{display:grid;justify-items:center;gap:10px;text-align:center;padding:clamp(26px,4vw,40px) clamp(18px,3vw,32px);
+  border-radius:var(--r);background:var(--glass,#fff);border:1px dashed rgba(var(--acc-rgb),.35);box-shadow:var(--glass-sh,var(--sh))}
+.kom-kosong .kk-bintang{color:#FBBF24;font-size:26px;letter-spacing:4px}
+.kom-kosong h3{font-family:var(--fd);font-size:19px;color:var(--ink)}
+.kom-kosong p{max-width:46ch;font-size:14.5px;line-height:1.6}
+.kom-kosong ul{list-style:none;display:grid;gap:8px;margin:6px 0 8px;text-align:left;font-size:14px;color:var(--ink)}
+.kom-kosong li{display:flex;gap:10px;align-items:center}
+.kom-kosong li::before{content:"✓";display:grid;place-items:center;width:22px;height:22px;flex:none;border-radius:50%;
+  background:var(--acc-t);color:var(--acc);font-weight:800;font-size:12px}
+
+/* ===== Tombol mode malam ===== */
+.nav-dl{white-space:nowrap}
+.mode-btn{flex:none}
+@media (max-width:640px){.mode-btn{width:40px;height:40px}}
+@media (max-width:420px){.nav .btn.sm.nav-dl span.dl-x{display:none}}
+.mode-btn{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;cursor:pointer;color:var(--ink);
+  background:rgba(255,255,255,.75);border:1px solid var(--glass-line);transition:background .2s,transform .2s}
+.mode-btn:hover{background:#fff;transform:translateY(-1px)}
+.mode-btn .ic{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mode-btn .m-matahari{display:none}
+html[data-mode="malam"] .mode-btn .m-bulan{display:none}
+html[data-mode="malam"] .mode-btn .m-matahari{display:block}
+
+/* ===== Mode malam ===== */
+html[data-mode="malam"]{color-scheme:dark;
+  --bg:#0b0e14;--card:#141922;--ink:#e7ebf2;--mut:#9aa4b4;--line:rgba(255,255,255,.09);
+  --glass:rgba(22,27,36,.78);--glass-line:rgba(255,255,255,.08);
+  --glass-sh:0 1px 0 rgba(255,255,255,.04) inset,0 18px 40px -20px rgba(0,0,0,.7);--sh:0 18px 40px -20px rgba(0,0,0,.7)}
+html[data-mode="malam"] body{background:
+  radial-gradient(42% 38% at 6% 8%,rgba(var(--acc-rgb),.14),transparent 70%),
+  radial-gradient(36% 34% at 96% 12%,rgba(90,110,200,.12),transparent 70%),var(--bg);background-attachment:fixed}
+html[data-mode="malam"] ::-webkit-scrollbar-thumb{background:#2a3240}
+html[data-mode="malam"] .nav{background:rgba(11,14,20,.72)}
+html[data-mode="malam"] .nav.scrolled{background:rgba(11,14,20,.9)}
+html[data-mode="malam"] .nav-links{background:rgba(255,255,255,.04)}
+html[data-mode="malam"] .nav-links a:hover{background:rgba(255,255,255,.07)}
+html[data-mode="malam"] .nav-links a.active{background:#232b38;color:#fff;box-shadow:none}
+html[data-mode="malam"] .nav-toggle,html[data-mode="malam"] .mode-btn{background:rgba(255,255,255,.06);border-color:var(--glass-line);color:var(--ink)}
+html[data-mode="malam"] .mode-btn:hover{background:rgba(255,255,255,.12)}
+html[data-mode="malam"] .btn.ghost{background:rgba(255,255,255,.06);color:var(--ink)}
+html[data-mode="malam"] .btn.ghost:hover{background:rgba(255,255,255,.12)}
+html[data-mode="malam"] .sec-alt{background:rgba(255,255,255,.02)}
+html[data-mode="malam"] .svc-go,html[data-mode="malam"] .plat,html[data-mode="malam"] .svc-tag{background:var(--card);color:var(--ink)}
+html[data-mode="malam"] .kom-form input,html[data-mode="malam"] .kom-form textarea,html[data-mode="malam"] .kom-form select{background:rgba(255,255,255,.05);color:var(--ink)}
+html[data-mode="malam"] .kom-form select option{background:#141922}
+html[data-mode="malam"] .nav-dd-menu{background:#141922;border-color:var(--glass-line)}
+html[data-mode="malam"] .price.pop{--ink:#161a22;--mut:#5f6673}
+html[data-mode="malam"] .app-trial,html[data-mode="malam"] .kom-bls small,html[data-mode="malam"] .kom-bls a,html[data-mode="malam"] .ai-m a,
+html[data-mode="malam"] .ai-chips button:hover,html[data-mode="malam"] .nav-links .nav-dd-foot a,html[data-mode="malam"] .ul-pin,
+html[data-mode="malam"] .kom-app{color:var(--acc-hi)}
+html[data-mode="malam"] .cta{border-color:rgba(255,255,255,.1);background:#10141b}
+html[data-mode="malam"] footer{background:#07090d}
+html[data-mode="malam"] .kom-msg.ok{color:#34D399}
+@media (max-width:1024px){html[data-mode="malam"] .nav-links{background:#141922}}
 </style>
 </head>
 <body>
@@ -842,10 +916,11 @@ m=>m  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symb
         <a href="#kontak"><svg class="ic"><use href="#t-chat"/></svg><span>Kontak</span></a>
       </nav>
       <div style="display:flex;gap:10px;align-items:center">
-        <a class="btn sm ghost nav-wa" href="#" data-wa="Halo Ziee Media, saya mau tanya soal aplikasinya.">
-          <svg class="ic fill"><use href="#b-wa"/></svg><span>WhatsApp</span>
-        </a>
-        <a class="btn sm nav-dl" href="#aplikasi"><svg class="ic"><use href="#i-dl"/></svg><span>Coba gratis 7 hari</span></a>
+        <button class="mode-btn" id="modeBtn" type="button" aria-label="Ganti ke mode malam" title="Mode malam">
+          <svg class="ic m-bulan" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="ic m-matahari" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+        </button>
+        <a class="btn sm nav-dl" href="#aplikasi"><svg class="ic"><use href="#i-dl"/></svg><span>Coba gratis<span class="dl-x"> 7 hari</span></span></a>
         <button class="nav-toggle" id="navToggle" aria-label="Buka menu" aria-expanded="false">
           <svg class="ic"><use href="#i-menu"/></svg>
         </button>
@@ -857,7 +932,7 @@ m=>m  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symb
       <div class="mq-g">
         <span class="hl">🎁 Semua aplikasi gratis dicoba 7 hari</span><i></i><span>Sekali bayar · pakai selamanya</span><i></i>
         <span>Ziee Render Pro · Ziee Murottal · Ziee Stems · Ziee Audio Cleaner · Ziee Clipper</span><i></i>
-        <span>Bantuan langsung lewat WhatsApp</span><i></i><span>Terima jasa pembuatan aplikasi Android, Windows &amp; website</span><i></i>
+        <span>Bayar mudah: QRIS, GoPay &amp; transfer bank</span><i></i><span>Terima jasa pembuatan aplikasi Android, Windows &amp; website</span><i></i>
       </div>
     </div>
   </div>
@@ -888,7 +963,7 @@ m=>m  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symb
           <div id="htRate" hidden><b><span class="stars">★★★★★</span><span id="htRateVal">5,0</span></b><span id="htRateN">dari ulasan pengguna</span></div>
           <div><b id="htApps">5</b><span>aplikasi siap pakai</span></div>
           <div><b>500+</b><span>unduhan My LPTQ NTB</span></div>
-          <div><b>WhatsApp</b><span>bantuan langsung</span></div>
+          <div><b>QRIS</b><span>GoPay · transfer bank</span></div>
         </div>
         <p class="hero-alt" data-io style="--d:.24s">Butuh aplikasi khusus untuk usaha atau lembaga? <a href="#layanan">Lihat jasa pembuatan aplikasi →</a></p>
       </div>
@@ -1157,43 +1232,38 @@ m=>m  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symb
 </main>
 
 <footer>
-  <div class="wrap f-top">
+  <div class="wrap f-main">
     <div class="f-brand">
       <a class="logo" href="#top">
         <span class="mark"><svg viewBox="0 0 24 24"><path d="M5 5h14L5 19h14"/></svg></span>
         <span class="word">Ziee<i>Media</i></span>
       </a>
-      <p>Studio pengembangan aplikasi: jasa pembuatan aplikasi Android, aplikasi Windows, dan website, serta aplikasi siap pakai untuk kreator dan bisnis.</p>
-      <span class="f-status"><i></i>Menerima Proyek Baru</span>
+      <p>Aplikasi siap pakai untuk kreator, serta jasa pembuatan aplikasi Android, Windows, dan website.</p>
       <p class="visit-pub" id="visitPub" hidden></p>
     </div>
-  </div>
-  <div class="wrap f-soc">
-    <p class="f-h">Kunjungi Sosial Media Kami</p>
+    <nav class="f-links" aria-label="Tautan bawah">
+      <a href="#aplikasi">Aplikasi</a><a href="#komentar">Ulasan</a><a href="#layanan">Jasa Pembuatan</a><a href="#portofolio">Portofolio</a><a href="#kontak">Kontak</a>
+    </nav>
     <div class="f-soc-row">
-      <a href="https://www.instagram.com/ziee_media" target="_blank" rel="noopener" data-fw="ig"><svg class="ic fill"><use href="#b-ig"/></svg> Instagram</a>
-      <a href="https://www.tiktok.com/@ziee_media" target="_blank" rel="noopener" data-fw="tt"><svg class="ic fill"><use href="#b-tt"/></svg> TikTok</a>
-      <a href="https://wa.me/6281907000018" target="_blank" rel="noopener" data-fw="wa"><svg class="ic fill"><use href="#b-wa"/></svg> WhatsApp</a>
-      <a href="mailto:zieerahman74@gmail.com" data-fw="email"><svg class="ic"><use href="#i-mail"/></svg> Email</a>
-      <a href="https://play.google.com/store/apps/details?id=com.mylptq.ntb" target="_blank" rel="noopener"><svg class="ic fill"><use href="#b-gp"/></svg> Google Play</a>
+      <a href="https://www.instagram.com/ziee_media" target="_blank" rel="noopener" data-fw="ig" aria-label="Instagram" title="Instagram"><svg class="ic fill"><use href="#b-ig"/></svg></a>
+      <a href="https://www.tiktok.com/@ziee_media" target="_blank" rel="noopener" data-fw="tt" aria-label="TikTok" title="TikTok"><svg class="ic fill"><use href="#b-tt"/></svg></a>
+      <a href="https://play.google.com/store/apps/details?id=com.mylptq.ntb" target="_blank" rel="noopener" aria-label="Google Play" title="Google Play"><svg class="ic fill"><use href="#b-gp"/></svg></a>
+      <a href="mailto:zieerahman74@gmail.com" data-fw="email" aria-label="Email" title="Email"><svg class="ic"><use href="#i-mail"/></svg></a>
     </div>
   </div>
   <div class="wrap f-bottom">
-    <span>© <span id="year">2025</span> ZIEE MEDIA · SELURUH HAK CIPTA</span>
-    <span>APLIKASI ANDROID · APLIKASI WINDOWS · WEBSITE</span>
+    <span>© <span id="year">2025</span> Ziee Media</span>
+    <div class="theme-pick" role="group" aria-label="Pilih warna tampilan"><span>Warna</span>
+      <button type="button" data-theme-set="biru" style="background:#2563EB" aria-label="Biru"></button>
+      <button type="button" data-theme-set="hijau" style="background:#0E9F6E" aria-label="Hijau"></button>
+      <button type="button" data-theme-set="ungu" style="background:#7C3AED" aria-label="Ungu"></button>
+      <button type="button" data-theme-set="oranye" style="background:#F26B2A" aria-label="Oranye"></button>
+    </div>
   </div>
 </footer>
 
-<div class="theme-pick" role="group" aria-label="Pilih warna tampilan"><span>Warna</span>
-  <button type="button" data-theme-set="biru" style="background:#2563EB" aria-label="Biru"></button>
-  <button type="button" data-theme-set="hijau" style="background:#0E9F6E" aria-label="Hijau"></button>
-  <button type="button" data-theme-set="ungu" style="background:#7C3AED" aria-label="Ungu"></button>
-  <button type="button" data-theme-set="oranye" style="background:#F26B2A" aria-label="Oranye"></button>
-</div>
 
-<a class="wa-fab" href="#" data-wa="Halo Ziee Media, saya ingin membuat aplikasi. Bisa konsultasi dulu?" aria-label="Hubungi melalui WhatsApp">
-  <svg class="ic fill"><use href="#b-wa"/></svg>
-</a>
+
 
 <script src="site-data.js"></script>
 
@@ -1305,7 +1375,7 @@ m=>m  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symb
         const grup = `<div class="mq-g">
           <span class="hl">🎁 Semua aplikasi gratis dicoba 7 hari</span><i></i><span>Sekali bayar · pakai selamanya</span><i></i>
           ${jual.map(a => `<span><b>${esc(a.nama)}</b> · ${esc(a.harga)}</span><i></i>`).join('')}
-          <span>Bantuan langsung lewat WhatsApp</span><i></i><span>Terima jasa pembuatan aplikasi Android, Windows &amp; website</span><i></i>
+          <span>Bayar mudah: QRIS, GoPay &amp; transfer bank</span><i></i><span>Terima jasa pembuatan aplikasi Android, Windows &amp; website</span><i></i>
         </div>`;
         $('#mqTrack').innerHTML = grup.repeat(4);
       }
@@ -1339,6 +1409,15 @@ m=>m  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symb
     try { localStorage.setItem('zm-theme', t); } catch (e) {}
   };
   $$('[data-theme-set]').forEach(b => b.addEventListener('click', () => setTheme(b.dataset.themeSet)));
+  const modeBtn = $('#modeBtn'), metaWarna = document.querySelector('meta[name="theme-color"]');
+  const setMode = (malam, simpan) => {
+    if (malam) document.documentElement.dataset.mode = 'malam'; else delete document.documentElement.dataset.mode;
+    if (modeBtn) { modeBtn.setAttribute('aria-label', malam ? 'Ganti ke mode siang' : 'Ganti ke mode malam'); modeBtn.title = malam ? 'Mode siang' : 'Mode malam'; modeBtn.setAttribute('aria-pressed', String(malam)); }
+    if (metaWarna) metaWarna.content = malam ? '#0b0e14' : '#10131a';
+    if (simpan) try { localStorage.setItem('zm-mode', malam ? 'malam' : 'siang'); } catch (e) {}
+  };
+  setMode(document.documentElement.dataset.mode === 'malam', false);
+  if (modeBtn) modeBtn.addEventListener('click', () => setMode(document.documentElement.dataset.mode !== 'malam', true));
   setTheme(document.documentElement.dataset.theme || 'biru');
 
   const form = $('#orderForm');
@@ -1543,6 +1622,16 @@ m=>m  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symb
     }
     return el;
   }
+  function kosongUlasan() {
+    const el = buat('div', 'kom-empty kom-kosong');
+    el.innerHTML = '<span class="kk-bintang" aria-hidden="true">★★★★★</span>'
+      + '<h3>Jadilah pemberi ulasan pertama</h3>'
+      + '<p>Sudah mencoba salah satu aplikasi Ziee Media? Ceritakan pengalaman Anda. Ulasan Anda membantu pengguna lain memilih aplikasi yang tepat.</p>'
+      + '<ul><li>Pilih bintang dan aplikasi yang Anda pakai</li><li>Tulis pengalaman atau pertanyaan Anda</li><li>Dibalas asisten AI dalam hitungan detik</li></ul>'
+      + '<button class="btn sm ghost" type="button" data-buka-ai>Atau tanya asisten AI dulu</button>';
+    el.querySelector('[data-buka-ai]').addEventListener('click', () => { const f = document.getElementById('aiFab'); if (f && !f.hidden) f.click(); else document.getElementById('komIsi').focus(); });
+    return el;
+  }
   function muat(lagi) {
     return get('/komentar' + (lagi && palingLama ? `?sebelum=${palingLama}` : '')).then(d => {
       const daftar = d.komentar || [];
@@ -1550,7 +1639,7 @@ m=>m  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symb
       daftar.forEach(k => list.appendChild(kartu(k)));
       if (daftar.length) palingLama = daftar[daftar.length - 1].id;
       more.hidden = !daftar.length || list.querySelectorAll('.kom-item').length >= (d.jumlah || 0);
-      if (!list.children.length) list.appendChild(buat('p', 'kom-empty', 'Belum ada ulasan. Jadilah yang pertama memberi ulasan!'));
+      if (!list.children.length) list.appendChild(kosongUlasan());
       return d;
     });
   }
