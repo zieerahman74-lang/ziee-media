@@ -5,9 +5,9 @@ window.SITE_DATA = {
   "ig": "@ziee_media",
   "tt": "@ziee_media",
   "hero": {
-    "h1a": "Jasa pembuatan aplikasi",
-    "h1b": "dan aplikasi siap pakai untuk Anda.",
-    "sub": "Pesan aplikasi Android, aplikasi Windows, atau website sesuai kebutuhan usaha dan lembaga Anda. Atau langsung pakai aplikasi buatan kami, gratis dicoba 7 hari."
+    "h1a": "Bikin konten video & audio",
+    "h1b": "lebih cepat, tanpa harus jago edit.",
+    "sub": "Subtitle karaoke otomatis, video murottal, pisah vokal, mastering audio, sampai potong video panjang jadi klip Shorts. Semua bisa dicoba gratis dulu."
   },
   "videos": [
     {

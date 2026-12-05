@@ -631,6 +631,169 @@ html[data-theme="ungu"]{--acc:#7C3AED;--acc-d:#6D28D9;--acc-hi:#A78BFA;--acc-rgb
 .ai-foot{font-size:11px;color:var(--mut);text-align:center;padding:0 12px 10px;background:var(--card)}
 @media (max-width:640px){.ai-fab{height:62px;padding:4px 16px 4px 4px;gap:9px}.ai-fab>.ai-bot{width:54px;height:54px}
   .ai-lbl b{font-size:14px}.ai-tip{bottom:calc(clamp(14px,2.5vw,24px) + 142px)}}
+
+/* ===== Tampilan v2: menu yang menjual, pita promo, hero dua kolom, ulasan berbintang ===== */
+@media(min-width:1280px){.hero .wrap{max-width:1240px}}
+.hero .wrap.hero-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(28px,3.6vw,52px);align-items:center;
+  padding-block:clamp(32px,4vw,56px) clamp(36px,4.5vw,60px)}
+.hero-badge{display:inline-flex;align-items:center;gap:9px;font-size:12.5px;font-weight:700;color:#fff;background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:7px 15px 7px 11px;margin-bottom:18px;backdrop-filter:blur(6px)}
+.hb-dot{width:8px;height:8px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 4px rgba(34,197,94,.22);flex:none}
+.hero-v2 h1{font-size:clamp(30px,3.2vw,46px);line-height:1.08}
+.hero-show .vcard:nth-child(2):last-child{grid-column:1/-1}
+.hero-v2 h1 em{background:linear-gradient(90deg,var(--acc-hi,var(--acc)),var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-offer{list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-size:14px;font-weight:600;color:rgba(255,255,255,.9)}
+.hero-offer li{display:flex;align-items:center;gap:7px}
+.hero-offer .ic{color:#4ADE80;width:16px;height:16px;stroke-width:2.6}
+.hero-offer b{color:#fff;font-family:var(--fd)}
+.hero-v2 .hero-cta{margin-top:24px}
+.btn.big{min-height:52px;padding:12px 26px;font-size:15px}
+.hero-v2 .hero-cta .btn.ghost .ic{color:#25D366}
+.hero-trust{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.hero-trust>div{display:flex;flex-direction:column;gap:2px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.12);min-width:118px}
+.hero-trust>div[hidden]{display:none}
+.hero-trust b{font-family:var(--fd);font-size:18px;color:#fff;line-height:1.2;display:flex;align-items:center;gap:6px}
+.hero-trust span{font-size:11.5px;color:rgba(255,255,255,.62)}
+.stars{color:#FBBF24;letter-spacing:1px;font-size:14px;line-height:1;white-space:nowrap}
+.hero-alt{margin-top:20px;font-size:13.5px;color:rgba(255,255,255,.66)}
+.hero-alt a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.hero-show{display:grid;gap:14px;min-width:0}
+.hero-show .vstrip{margin:0;padding:0;border:0}
+.hero-show .vrow{grid-template-columns:1fr 1fr;gap:12px}
+.hero-show .vcard:first-child{grid-column:1/-1;border-color:rgba(255,255,255,.22);box-shadow:0 30px 60px -28px rgba(0,0,0,.8)}
+.hero-show .vcard:first-child .vp{width:64px;height:64px}
+.hero-show .vcard:first-child .vp::after{border-width:11px 0 11px 18px}
+.hero-show .vcard:first-child .vn{font-size:14px;padding:34px 16px 14px}
+.hero-show .vrow{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.hero-show .vcard:not(:first-child){aspect-ratio:auto;height:62px;display:flex;align-items:center;background:rgba(255,255,255,.06)}
+.hero-show .vcard:not(:first-child) img{position:relative;inset:auto;width:104px;height:100%;flex:none}
+.hero-show .vcard:not(:first-child) .vp{left:52px;width:30px;height:30px}
+.hero-show .vcard:not(:first-child) .vp::after{border-width:6px 0 6px 10px;margin-left:2px}
+.hero-show .vcard:not(:first-child) .vn{position:static;background:none;padding:0 12px;font-size:12.5px;line-height:1.3}
+.hero-show .vcard:not(:first-child):hover{transform:translateY(-2px)}
+.hero-apps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+@media (min-width:761px){.hero-apps a{grid-column:span 2}
+  .hero-apps a:nth-last-child(1):nth-child(3n+2),.hero-apps a:nth-last-child(2):nth-child(3n+1){grid-column:span 3}
+  .hero-apps a:last-child:nth-child(3n+1){grid-column:1 / -1}}
+.hero-apps a{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:12px;background:rgba(255,255,255,.07);min-width:0;
+  border:1px solid rgba(255,255,255,.12);transition:background .2s,border-color .2s,transform .2s}
+.hero-apps a:hover{background:rgba(255,255,255,.12);border-color:rgba(var(--acc-rgb),.6);transform:translateY(-2px)}
+.hero-apps .ic{width:16px;height:16px;color:var(--acc-hi,var(--acc));flex:none}
+.hero-apps span{min-width:0}
+.hero-apps b{display:block;font-size:12.5px;color:#fff;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero-apps small{display:block;font-size:11px;color:rgba(255,255,255,.62);white-space:nowrap}
+@media(max-width:1024px){.hero .wrap.hero-grid{grid-template-columns:1fr}.hero-show{max-width:640px}}
+@media(max-width:760px){.hero-show .vrow{grid-template-columns:1fr;grid-auto-flow:row;grid-auto-columns:auto;overflow:visible;padding-bottom:0}
+  .hero-apps{grid-template-columns:1fr 1fr}
+  .hero-apps a:last-child:nth-child(odd){grid-column:1 / -1}}
+@media(max-width:640px){.hero-trust>div{flex:1 1 calc(50% - 10px);min-width:0}.hero-offer{font-size:13.5px}}
+
+/* Menu Aplikasi (dropdown) */
+.nav-dd{position:relative;display:flex}
+.nav-dd-btn .chev{width:14px;height:14px;opacity:.7;transition:transform .2s}
+.nav-dd:hover .chev,.nav-dd:focus-within .chev{transform:rotate(180deg)}
+.nav-links .nav-dd-menu{position:absolute;top:calc(100% + 12px);left:50%;translate:-50% 0;width:min(580px,92vw);display:grid;
+  grid-template-columns:1fr 1fr;gap:4px;padding:10px;background:#fff;border:1px solid var(--line);border-radius:18px;
+  box-shadow:0 24px 60px -20px rgba(20,30,60,.45);opacity:0;visibility:hidden;transform:translateY(6px);
+  transition:opacity .2s,transform .2s,visibility .2s;z-index:20}
+.nav-dd-menu::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
+.nav-dd:hover .nav-dd-menu,.nav-dd:focus-within .nav-dd-menu{opacity:1;visibility:visible;transform:none}
+.nav-links .nav-dd-menu a{display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:12px;color:var(--ink);box-shadow:none;background:none}
+.nav-links .nav-dd-menu a::after{display:none}
+.nav-links .nav-dd-menu a:hover{background:var(--acc-t)}
+.dd-ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:none;color:var(--acc-hi,var(--acc));
+  background:linear-gradient(160deg,#1e2430,#11151c)}
+.nav-links .dd-ic .ic{width:17px;height:17px;opacity:1;display:block}
+.nav-dd-menu b{display:block;font-size:13.5px;line-height:1.3}
+.nav-dd-menu small{display:block;font-size:11.5px;color:var(--mut);font-weight:500}
+.nav-dd-menu small i{font-style:normal;color:#B45309;font-weight:700}
+.nav-dd-foot{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:10px 11px 4px;margin-top:4px;border-top:1px solid var(--line);font-size:12px;color:var(--mut)}
+.nav-links .nav-dd-foot a{padding:0;color:var(--acc-d);font-weight:700;display:inline}
+.nav-links .nav-dd-foot a:hover{background:none;text-decoration:underline}
+@media (max-width:900px){
+  .nav-dd{flex-direction:column}
+  .nav-dd-btn .chev{display:none}
+  .nav-links .nav-dd-menu{position:static;translate:none;width:auto;opacity:1;visibility:visible;transform:none;box-shadow:none;border:0;
+    border-radius:0;padding:0 0 8px 6px;grid-template-columns:1fr;background:transparent}
+  .nav-dd-menu::before,.nav-dd-foot{display:none}
+  .nav-links .nav-dd-menu a{padding:7px 4px;border-bottom:0}
+  .dd-ic{width:32px;height:32px}
+}
+
+/* Pita promo */
+.mq-g span b{color:#fff;font-weight:700}
+.mq-g span.hl{color:#FDE68A;opacity:1}
+
+/* Kartu aplikasi: 3 per baris, baris terakhir di tengah */
+/* Kartu aplikasi: setiap baris selalu penuh, tidak ada kartu yang tersisa sendirian.
+   5 aplikasi = 2 kartu unggulan di atas + 3 di bawah; 4 = 2 + 2; 7 = 2 + 2 + 3. */
+.apps{display:grid}
+.apps>.app{min-width:0}
+@media (min-width:1025px){
+  .apps{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .apps>.app{grid-column:span 2}
+  .apps>.app:nth-child(1):nth-last-child(3n+2),.apps>.app:nth-child(2):nth-last-child(3n+1),
+  .apps>.app:nth-child(1):nth-last-child(3n+4),.apps>.app:nth-child(2):nth-last-child(3n+3),
+  .apps>.app:nth-child(3):nth-last-child(3n+2),.apps>.app:nth-child(4):nth-last-child(3n+1){grid-column:span 3}
+  .apps>.app:only-child{grid-column:2 / span 4}
+  .apps>.app:nth-child(1):nth-last-child(3n+2) .app-shot,.apps>.app:nth-child(2):nth-last-child(3n+1) .app-shot,
+  .apps>.app:nth-child(1):nth-last-child(3n+4) .app-shot,.apps>.app:nth-child(2):nth-last-child(3n+3) .app-shot,
+  .apps>.app:nth-child(3):nth-last-child(3n+2) .app-shot,.apps>.app:nth-child(4):nth-last-child(3n+1) .app-shot{aspect-ratio:2/1}}
+@media (max-width:1024px){
+  .apps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .apps>.app:first-child:nth-last-child(odd){grid-column:1 / -1}
+  .apps>.app:first-child:nth-last-child(odd) .app-shot{aspect-ratio:21/9}}
+@media (max-width:640px){.apps{grid-template-columns:1fr}
+  .apps>.app:first-child:nth-last-child(odd) .app-shot{aspect-ratio:16/10}}
+.app{scroll-margin-top:calc(var(--head-h) + var(--mq-h) + 20px)}
+.app.sorot{box-shadow:0 0 0 3px rgba(var(--acc-rgb),.55),var(--sh);transition:box-shadow .3s}
+.app-rate{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--mut);margin-top:-2px}
+.app-rate[hidden]{display:none}
+.app-rate b{color:var(--ink)}
+
+/* Ulasan */
+.ul-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:clamp(22px,3vw,34px)}
+.ul-head .s-head{margin-bottom:0}
+.ul-skor{display:flex;align-items:center;gap:14px;padding:14px 20px;border-radius:var(--r);background:var(--glass,#fff);
+  border:1px solid var(--glass-line,var(--line));box-shadow:var(--glass-sh,var(--sh))}
+.ul-skor[hidden]{display:none}
+.ul-skor>b{font-family:var(--fd);font-size:42px;line-height:1;letter-spacing:-.03em}
+.ul-skor .stars{font-size:19px}
+.ul-skor small{display:block;font-size:12.5px;color:var(--mut);margin-top:4px}
+.ul-sorot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:clamp(24px,3vw,36px)}
+.ul-sorot:empty{display:none}
+/* Ulasan pilihan: tampil 3 atau 6 supaya baris penuh; 1-2 ulasan melebar mengisi baris. */
+.ul-sorot:not(:has(>:nth-child(6))) .ul-card:nth-child(n+4){display:none}
+@media (min-width:901px){.ul-sorot:has(>:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ul-sorot:has(>:only-child){grid-template-columns:1fr}}
+.ul-card{display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:var(--r);background:var(--glass,#fff);
+  border:1px solid var(--glass-line,var(--line));box-shadow:var(--glass-sh,var(--sh));position:relative}
+.ul-card .ul-q{font-size:15px;line-height:1.6;color:var(--ink);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.ul-card .ul-q::before{content:"“";font-family:var(--fd);font-size:40px;line-height:0;vertical-align:-.38em;margin-right:4px;color:var(--acc)}
+.ul-who{display:flex;align-items:center;gap:10px;margin-top:auto;font-size:13px}
+.ul-who b{display:block}
+.ul-who small{display:block;color:var(--mut);font-size:12px}
+.ul-pin{position:absolute;top:14px;right:16px;font-family:var(--fm);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc-d)}
+@media (max-width:900px){.ul-sorot{grid-template-columns:1fr}.ul-sorot .ul-card:nth-child(n+4){display:none}}
+.kom-form select{width:100%;font:inherit;font-size:14px;color:var(--ink);background:rgba(255,255,255,.85);border:1px solid var(--line);
+  border-radius:12px;padding:11px 13px;outline:none}
+.kom-form select:focus{border-color:var(--acc)}
+.bintang-pilih{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:2px;margin-top:2px}
+.bintang-pilih input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.kom-form .bintang-pilih label{display:inline-block;font-size:32px;line-height:1;color:#CBD5E1;cursor:pointer;padding:0 2px;transition:color .15s,transform .15s}
+.kom-form .bintang-pilih label:hover{transform:scale(1.15)}
+.kom-form .bintang-pilih label:hover,.kom-form .bintang-pilih label:hover~label,.bintang-pilih input:checked~label{color:#FBBF24}
+.bintang-pilih input:focus-visible+label{outline:2px solid var(--acc);border-radius:6px}
+.bintang-ket{font-size:12px;color:var(--mut);font-weight:600;min-height:1.2em}
+.kom-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px}
+.kom-meta .stars{font-size:13px}
+.kom-app{font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--acc-t);color:var(--acc-d)}
+.nav-links .nav-dd-btn .chev{display:inline-block}
+@media (max-width:900px){.nav-links .nav-dd-btn .chev{display:none}}
+.bintang-field{border:0;padding:0;margin:0;min-width:0}
+.bintang-field legend{font-size:12.5px;font-weight:600;color:var(--mut);padding:0;margin-bottom:2px}
 </style>
 </head>
 <body>
@@ -642,8 +805,7 @@ html[data-theme="ungu"]{--acc:#7C3AED;--acc-d:#6D28D9;--acc-hi:#A78BFA;--acc-rgb
   <symbol id="t-pf" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m3 16 5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="8.5" r="1.5"/></symbol>
   <symbol id="t-step" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/><path d="M7.2 12h2.6M14.2 12h2.6"/></symbol>
   <symbol id="t-chat" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5z"/></symbol>
-  <symbol id="i-arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+m=>m  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
   <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="m16 10.5 5-2.5v8l-5-2.5"/></symbol>
@@ -668,17 +830,22 @@ html[data-theme="ungu"]{--acc:#7C3AED;--acc-d:#6D28D9;--acc-hi:#A78BFA;--acc-rgb
         <span class="word">Ziee<i>Media</i></span>
       </a>
       <nav class="nav-links" id="navLinks">
-        <a href="#aplikasi"><svg class="ic"><use href="#t-app"/></svg><span>Produk</span></a>
-        <a href="#layanan"><svg class="ic"><use href="#t-svc"/></svg><span>Layanan</span></a>
+        <div class="nav-dd">
+          <a href="#aplikasi" class="nav-dd-btn" aria-haspopup="true"><svg class="ic"><use href="#t-app"/></svg><span>Aplikasi</span><svg class="ic chev"><use href="#i-down"/></svg></a>
+          <div class="nav-dd-menu" id="navDdMenu" role="menu">
+            <div class="nav-dd-foot"><span>Semua aplikasi bisa dicoba gratis 7 hari.</span><a href="#aplikasi">Lihat semua &amp; harga →</a></div>
+          </div>
+        </div>
+        <a href="#komentar"><svg class="ic"><use href="#i-star"/></svg><span>Ulasan</span></a>
+        <a href="#layanan"><svg class="ic"><use href="#t-svc"/></svg><span>Jasa Pembuatan</span></a>
         <a href="#portofolio"><svg class="ic"><use href="#t-pf"/></svg><span>Portofolio</span></a>
-        <a href="#proses"><svg class="ic"><use href="#t-step"/></svg><span>Proses</span></a>
         <a href="#kontak"><svg class="ic"><use href="#t-chat"/></svg><span>Kontak</span></a>
       </nav>
       <div style="display:flex;gap:10px;align-items:center">
-        <a class="btn sm ghost nav-wa" href="#" data-wa="Halo Ziee Media, saya ingin membuat aplikasi. Bisa konsultasi dulu?">
+        <a class="btn sm ghost nav-wa" href="#" data-wa="Halo Ziee Media, saya mau tanya soal aplikasinya.">
           <svg class="ic fill"><use href="#b-wa"/></svg><span>WhatsApp</span>
         </a>
-        <a class="btn sm nav-dl" href="#kontak"><svg class="ic"><use href="#i-arr"/></svg><span>Pesan aplikasi</span></a>
+        <a class="btn sm nav-dl" href="#aplikasi"><svg class="ic"><use href="#i-dl"/></svg><span>Coba gratis 7 hari</span></a>
         <button class="nav-toggle" id="navToggle" aria-label="Buka menu" aria-expanded="false">
           <svg class="ic"><use href="#i-menu"/></svg>
         </button>
@@ -688,9 +855,9 @@ html[data-theme="ungu"]{--acc:#7C3AED;--acc-d:#6D28D9;--acc-hi:#A78BFA;--acc-rgb
   <div class="marquee" aria-hidden="true">
     <div class="mq-track" id="mqTrack">
       <div class="mq-g">
-        <span>Aplikasi Android</span><i></i><span>Aplikasi Windows</span><i></i><span>Website</span><i></i>
-        <span>Sistem Informasi</span><i></i><span>Aplikasi Siap Pakai</span><i></i><span>Trial Gratis</span><i></i>
-        <span>Konsultasi Gratis</span><i></i><span>Dukungan Purna Jual</span><i></i>
+        <span class="hl">🎁 Semua aplikasi gratis dicoba 7 hari</span><i></i><span>Sekali bayar · pakai selamanya</span><i></i>
+        <span>Ziee Render Pro · Ziee Murottal · Ziee Stems · Ziee Audio Cleaner · Ziee Clipper</span><i></i>
+        <span>Bantuan langsung lewat WhatsApp</span><i></i><span>Terima jasa pembuatan aplikasi Android, Windows &amp; website</span><i></i>
       </div>
     </div>
   </div>
@@ -698,42 +865,51 @@ html[data-theme="ungu"]{--acc:#7C3AED;--acc-d:#6D28D9;--acc-hi:#A78BFA;--acc-rgb
 
 <main id="top">
 
-  <section class="hero">
+  <section class="hero hero-v2">
     <div class="hero-bg" aria-hidden="true">
       <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?q=80&w=1920&auto=format&fit=crop" alt="" onerror="this.remove()" data-foto="hero">
     </div>
     <div class="hero-overlay" aria-hidden="true"></div>
-    <div class="wrap">
-      <div class="hero-brand" data-io>
-        <div class="brand-row">
-          <a class="logo" href="#top" aria-label="Ziee Media">
-            <span class="mark"><svg viewBox="0 0 24 24"><path d="M5 5h14L5 19h14"/></svg></span>
-            <span class="word">Ziee<i>Media</i></span>
-          </a>
-          <span class="brand-tag">Studio Digital</span>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="hero-badge" data-io><span class="hb-dot"></span>Aplikasi Windows untuk kreator konten</p>
+        <h1 data-io style="--d:.06s"><span data-txt="h1a">Bikin konten video &amp; audio</span><br><em data-txt="h1b">lebih cepat, tanpa harus jago edit.</em></h1>
+        <p class="hero-sub" data-io style="--d:.12s" data-txt="sub">Subtitle karaoke otomatis, video murottal, pisah vokal, mastering audio, sampai potong video panjang jadi klip Shorts. Semua bisa dicoba gratis dulu.</p>
+        <ul class="hero-offer" data-io style="--d:.15s">
+          <li><svg class="ic"><use href="#i-check"/></svg>Gratis dicoba 7 hari</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Sekali bayar, pakai selamanya</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Mulai <b id="hargaMulai">Rp 150.000</b></li>
+        </ul>
+        <div class="hero-cta" data-io style="--d:.18s">
+          <a class="btn big" href="#aplikasi"><svg class="ic"><use href="#i-dl"/></svg> Unduh &amp; coba gratis</a>
+          <a class="btn big ghost" href="#" data-wa="Halo Ziee Media, saya mau tanya soal aplikasinya."><svg class="ic fill"><use href="#b-wa"/></svg> Tanya via WhatsApp</a>
         </div>
-      </div>
-      <h1 data-io style="--d:.06s"><span data-txt="h1a">Jasa pembuatan aplikasi</span><br><em data-txt="h1b">dan aplikasi siap pakai untuk Anda.</em></h1>
-      <p class="hero-sub" data-io style="--d:.12s" data-txt="sub">Pesan aplikasi Android, aplikasi Windows, atau website sesuai kebutuhan usaha dan lembaga Anda. Atau langsung pakai aplikasi buatan kami, gratis dicoba 7 hari.</p>
-      <div class="hero-cta" data-io style="--d:.15s">
-        <a class="btn" href="#kontak">Pesan aplikasi <svg class="ic"><use href="#i-arr"/></svg></a>
-        <a class="btn ghost" href="#aplikasi">Lihat aplikasi siap pakai</a>
+        <div class="hero-trust" data-io style="--d:.21s">
+          <div id="htRate" hidden><b><span class="stars">★★★★★</span><span id="htRateVal">5,0</span></b><span id="htRateN">dari ulasan pengguna</span></div>
+          <div><b id="htApps">5</b><span>aplikasi siap pakai</span></div>
+          <div><b>500+</b><span>unduhan My LPTQ NTB</span></div>
+          <div><b>WhatsApp</b><span>bantuan langsung</span></div>
+        </div>
+        <p class="hero-alt" data-io style="--d:.24s">Butuh aplikasi khusus untuk usaha atau lembaga? <a href="#layanan">Lihat jasa pembuatan aplikasi →</a></p>
       </div>
 
-      <div class="vstrip" data-io style="--d:.18s">
-        <p class="vstrip-lab"><i></i>Demo aplikasi kami — putar di sini</p>
-        <div class="vrow" id="vrow">
-          <div class="vcard" data-yt="qi2tzQNKg9Q">
-            <img src="https://i.ytimg.com/vi/qi2tzQNKg9Q/hqdefault.jpg" alt="Demo Ziee Render Pro" loading="lazy">
-            <span class="vp" aria-hidden="true"></span>
-            <span class="vn">Ziee Render Pro · Windows</span>
-          </div>
-          <div class="vcard" data-yt="a30aLDytEBg">
-            <img src="https://i.ytimg.com/vi/a30aLDytEBg/hqdefault.jpg" alt="Demo Ziee Murottal" loading="lazy">
-            <span class="vp" aria-hidden="true"></span>
-            <span class="vn">Ziee Murottal · Windows</span>
+      <div class="hero-show" data-io style="--d:.12s">
+        <div class="vstrip">
+          <p class="vstrip-lab"><i></i>Lihat cara kerjanya — putar demo</p>
+          <div class="vrow" id="vrow">
+            <div class="vcard" data-yt="qi2tzQNKg9Q">
+              <img src="https://i.ytimg.com/vi/qi2tzQNKg9Q/hqdefault.jpg" alt="Demo Ziee Render Pro" loading="lazy">
+              <span class="vp" aria-hidden="true"></span>
+              <span class="vn">Ziee Render Pro · Windows</span>
+            </div>
+            <div class="vcard" data-yt="a30aLDytEBg">
+              <img src="https://i.ytimg.com/vi/a30aLDytEBg/hqdefault.jpg" alt="Demo Ziee Murottal" loading="lazy">
+              <span class="vp" aria-hidden="true"></span>
+              <span class="vn">Ziee Murottal · Windows</span>
+            </div>
           </div>
         </div>
+        <div class="hero-apps" id="heroApps"></div>
       </div>
     </div>
   </section>
@@ -798,7 +974,45 @@ html[data-theme="ungu"]{--acc:#7C3AED;--acc-d:#6D28D9;--acc-hi:#A78BFA;--acc-rgb
     </div>
   </section>
 
-  <section id="layanan">
+  <section id="komentar" hidden>
+    <div class="wrap">
+      <div class="ul-head">
+        <div class="s-head" data-io><p class="s-kicker">Ulasan Pengguna</p><h2 class="s-title">Apa kata pengguna Ziee Media?</h2>
+          <p class="s-lead">Ulasan asli dari pengguna aplikasi kami. Punya pertanyaan? Tulis juga di sini, dibalas oleh asisten AI dan admin Ziee Media.</p></div>
+        <div class="ul-skor" id="ulSkor" hidden><b id="ulRata">5,0</b><div><span class="stars" id="ulBintang">★★★★★</span><small id="ulJumlah">dari 0 ulasan</small></div></div>
+      </div>
+      <div class="ul-sorot" id="ulSorot"></div>
+      <div class="kom-grid">
+        <form class="kom-form" id="komForm" novalidate>
+          <h3>Tulis ulasan atau pertanyaan</h3>
+          <fieldset class="bintang-field">
+            <legend>Nilai Anda (lewati jika hanya bertanya)</legend>
+            <div class="bintang-pilih" id="bintangPilih">
+              <input type="radio" name="bintang" id="b5" value="5"><label for="b5" title="5 bintang: Sangat puas">★</label>
+              <input type="radio" name="bintang" id="b4" value="4"><label for="b4" title="4 bintang: Puas">★</label>
+              <input type="radio" name="bintang" id="b3" value="3"><label for="b3" title="3 bintang: Cukup">★</label>
+              <input type="radio" name="bintang" id="b2" value="2"><label for="b2" title="2 bintang: Kurang">★</label>
+              <input type="radio" name="bintang" id="b1" value="1"><label for="b1" title="1 bintang: Kecewa">★</label>
+            </div>
+            <span class="bintang-ket" id="bintangKet"></span>
+          </fieldset>
+          <label>Nama<input id="komNama" maxlength="40" autocomplete="name" placeholder="Nama Anda"></label>
+          <label>Aplikasi yang diulas<select id="komApp"><option value="">Umum / pertanyaan</option></select></label>
+          <label>Ulasan atau pertanyaan<textarea id="komIsi" maxlength="800" placeholder="Ceritakan pengalaman Anda memakai aplikasinya, atau ajukan pertanyaan…"></textarea></label>
+          <label class="kom-hp" aria-hidden="true">Situs web<input id="komSitus" tabindex="-1" autocomplete="off"></label>
+          <button class="btn" type="submit">Kirim ulasan</button>
+          <p class="kom-msg" id="komMsg" role="status" aria-live="polite"></p>
+          <p class="kom-note">Mohon tanpa tautan atau nomor telepon. Ulasan yang tidak pantas akan dihapus.</p>
+        </form>
+        <div class="kom-col">
+          <div class="kom-list" id="komList"><p class="kom-empty">Memuat ulasan…</p></div>
+          <button class="btn sm ghost kom-more" id="komMore" type="button" hidden>Muat ulasan lainnya</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="layanan" class="sec-alt">
     <div class="wrap">
       <div class="s-head" data-io><p class="s-kicker">Jasa Pembuatan Aplikasi</p><h2 class="s-title">Ceritakan kebutuhan Anda, kami buatkan aplikasinya.</h2><p class="s-lead">Dari ide sampai aplikasi siap dipakai: perancangan, pengembangan, uji coba, hingga pendampingan setelah serah terima.</p></div>
       <div class="svc-grid">
@@ -904,28 +1118,6 @@ html[data-theme="ungu"]{--acc:#7C3AED;--acc-d:#6D28D9;--acc-hi:#A78BFA;--acc-rgb
     </div>
   </section>
 
-  <section id="komentar" hidden>
-    <div class="wrap">
-      <div class="s-head" data-io><p class="s-kicker">Ulasan &amp; Pertanyaan</p><h2 class="s-title">Apa kata pengguna Ziee Media?</h2>
-        <p class="s-lead">Tulis pengalaman atau pertanyaan Anda tentang aplikasi kami. Pertanyaan dibalas oleh asisten AI dan admin Ziee Media.</p></div>
-      <div class="kom-grid">
-        <form class="kom-form" id="komForm" novalidate>
-          <h3>Tulis komentar</h3>
-          <label>Nama<input id="komNama" maxlength="40" autocomplete="name" placeholder="Nama Anda"></label>
-          <label>Komentar<textarea id="komIsi" maxlength="800" placeholder="Bagikan pengalaman atau ajukan pertanyaan…"></textarea></label>
-          <label class="kom-hp" aria-hidden="true">Situs web<input id="komSitus" tabindex="-1" autocomplete="off"></label>
-          <button class="btn" type="submit">Kirim komentar</button>
-          <p class="kom-msg" id="komMsg" role="status" aria-live="polite"></p>
-          <p class="kom-note">Mohon tanpa tautan atau nomor telepon. Komentar yang tidak pantas akan dihapus.</p>
-        </form>
-        <div class="kom-col">
-          <div class="kom-list" id="komList"><p class="kom-empty">Memuat komentar…</p></div>
-          <button class="btn sm ghost kom-more" id="komMore" type="button" hidden>Muat komentar lainnya</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section id="kontak">
     <div class="wrap">
       <div class="cta" data-io>
@@ -1015,6 +1207,9 @@ html[data-theme="ungu"]{--acc:#7C3AED;--acc-d:#6D28D9;--acc-hi:#A78BFA;--acc-rgb
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
   // Terima ID (qi2tzQNKg9Q) atau link YouTube penuh (watch?v=, youtu.be/, shorts/, embed/).
   const ytId = s => { s = String(s || '').trim(); const m = s.match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([\w-]{11})/); return m ? m[1] : (/^[\w-]{11}$/.test(s) ? s : ''); };
+  // id kartu aplikasi untuk tautan menu & hero, mis. "Ziee Clipper" → #app-ziee-clipper
+  const slugApp = s => 'app-' + String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const angkaRp = s => Number(String(s || '').replace(/[^\d]/g, '')) || 0;
 
   function applyData(){
     if(D.hero){
@@ -1078,13 +1273,14 @@ html[data-theme="ungu"]{--acc:#7C3AED;--acc-d:#6D28D9;--acc-hi:#A78BFA;--acc-rgb
         const harga = a.harga ? `<div class="app-price"><div class="row"><b>${esc(a.harga)}</b>${a.coret ? `<s>${esc(a.coret)}</s>` : ''}</div>${a.satuan ? `<span>${esc(a.satuan)}</span>` : ''}</div>`
           : (gp ? '<div class="app-price"><div class="row"><b>Gratis</b></div></div>' : '');
         return `
-        <div class="app" data-io style="--d:${(i % 4) * .06}s">
+        <div class="app" id="${slugApp(a.nama)}" data-io style="--d:${(i % 3) * .06}s">
           ${shot ? `<div class="app-shot"><img src="${esc(shot)}" alt="Tampilan ${esc(a.nama)}" loading="lazy" onerror="this.remove()"></div>`
             : (gp ? `<div class="app-shot gp"><svg class="ic fill"><use href="#b-gp"/></svg></div>` : '')}
           <div class="app-top">
             <span class="app-ic${gp ? ' gp' : ''}"><svg class="ic${gp ? ' fill' : ''}"><use href="#${ik}"/></svg></span>
             <div class="app-name"><h3>${esc(a.nama)}</h3>${plat ? `<span class="app-plat">${esc(plat)}</span>` : ''}</div>
           </div>
+          <div class="app-rate" data-rate="${esc(a.nama)}" hidden></div>
           ${a.fitur && a.fitur.length ? `<ul class="app-feat">${a.fitur.slice(0, 4).map(f => `<li><svg class="ic"><use href="#i-check"/></svg>${esc(f)}</li>`).join('')}</ul>` : ''}
           ${showTrial ? `<span class="app-trial">${esc(trial)}</span>` : ''}
           ${harga}
@@ -1092,6 +1288,27 @@ html[data-theme="ungu"]{--acc:#7C3AED;--acc-d:#6D28D9;--acc-hi:#A78BFA;--acc-rgb
         </div>`;
       }).join('');
       observeAll();
+
+      // Aplikasi berbayar (Windows) untuk menu, hero, dan pita promo.
+      const jual = D.apps.filter(a => a && a.nama && a.harga);
+      const ikonApp = a => IKON[a.ikon] || 'i-video';
+      if (jual.length) {
+        const termurah = jual.slice().sort((x, y) => angkaRp(x.harga) - angkaRp(y.harga))[0];
+        if ($('#hargaMulai')) $('#hargaMulai').textContent = termurah.harga;
+        if ($('#htApps')) $('#htApps').textContent = String(jual.length);
+        $('#heroApps').innerHTML = jual.map(a => `
+          <a href="#${slugApp(a.nama)}"><svg class="ic"><use href="#${ikonApp(a)}"/></svg>
+            <span><b>${esc(a.nama)}</b><small>${esc(a.harga)}</small></span></a>`).join('');
+        $('#navDdMenu').insertAdjacentHTML('afterbegin', jual.map(a => `
+          <a href="#${slugApp(a.nama)}" role="menuitem"><span class="dd-ic"><svg class="ic"><use href="#${ikonApp(a)}"/></svg></span>
+            <span><b>${esc(a.nama)}</b><small>${esc(a.harga)}${a.coret ? ` <s>${esc(a.coret)}</s>` : ''} · <i>coba gratis</i></small></span></a>`).join(''));
+        const grup = `<div class="mq-g">
+          <span class="hl">🎁 Semua aplikasi gratis dicoba 7 hari</span><i></i><span>Sekali bayar · pakai selamanya</span><i></i>
+          ${jual.map(a => `<span><b>${esc(a.nama)}</b> · ${esc(a.harga)}</span><i></i>`).join('')}
+          <span>Bantuan langsung lewat WhatsApp</span><i></i><span>Terima jasa pembuatan aplikasi Android, Windows &amp; website</span><i></i>
+        </div>`;
+        $('#mqTrack').innerHTML = grup.repeat(4);
+      }
     }
     if(Array.isArray(D.paket) && D.paket.length && $('#priceGrid')){
       $('#priceGrid').innerHTML = D.paket.map((p,i) => `
@@ -1143,17 +1360,24 @@ html[data-theme="ungu"]{--acc:#7C3AED;--acc-d:#6D28D9;--acc-hi:#A78BFA;--acc-rgb
     const open = nav.classList.toggle('open');
     tog.setAttribute('aria-expanded', open);
   });
-  $$('#navLinks a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+  $('#navLinks').addEventListener('click', e => { if (e.target.closest('a')) nav.classList.remove('open'); });
+  // Tautan ke kartu aplikasi (menu & hero): tutup menu, sorot kartunya sebentar.
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#app-"]'); if (!a) return;
+    const kartu = document.getElementById(a.getAttribute('href').slice(1)); if (!kartu) return;
+    a.blur();
+    kartu.classList.add('in', 'sorot'); setTimeout(() => kartu.classList.remove('sorot'), 2200);
+  });
 
   // Tab aktif mengikuti bagian yang sedang dilihat (seperti tab di aplikasi).
-  const tabLinks = $$('#navLinks a');
+  const tabLinks = $$('#navLinks > a, #navLinks .nav-dd-btn');
   const secs = tabLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
   const markTab = () => {
     const y = scrollY + innerHeight * .35; let cur = null;
-    secs.forEach(sec => { if (sec.offsetTop <= y) cur = sec; });
+    secs.forEach(sec => { if (sec.offsetHeight && sec.getBoundingClientRect().top + scrollY <= y && (!cur || sec.getBoundingClientRect().top >= cur.getBoundingClientRect().top)) cur = sec; });
     tabLinks.forEach(a => a.classList.toggle('active', !!cur && a.getAttribute('href') === '#' + cur.id));
   };
-  addEventListener('scroll', markTab, { passive: true }); markTab();
+  addEventListener('scroll', markTab, { passive: true }); addEventListener('scrollend', markTab); addEventListener('load', markTab); markTab();
 
   const prog = $('#progress');
   addEventListener('scroll', () => {
@@ -1290,12 +1514,28 @@ html[data-theme="ungu"]{--acc:#7C3AED;--acc-d:#6D28D9;--acc-hi:#A78BFA;--acc-rgb
     return new Date(t).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
   };
   const buat = (tag, cls, teks) => { const el = document.createElement(tag); if (cls) el.className = cls; if (teks != null) el.textContent = teks; return el; };
+  const bintangTeks = n => '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n);
+  const koma = x => Number(x || 0).toLocaleString('id-ID', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  // Pilihan aplikasi di formulir ulasan, dari data website.
+  (window.SITE_DATA && Array.isArray(window.SITE_DATA.apps) ? window.SITE_DATA.apps : []).filter(a => a && a.nama)
+    .forEach(a => { const o = buat('option', '', a.nama); o.value = a.nama; $('#komApp').appendChild(o); });
+  const KET = ['', 'Kecewa', 'Kurang', 'Cukup', 'Puas', 'Sangat puas'];
+  $('#bintangPilih').addEventListener('change', e => { $('#bintangKet').textContent = `${e.target.value} bintang · ${KET[e.target.value]}`; });
+  function meta(k) {
+    if (!k.bintang && !k.aplikasi) return null;
+    const m = buat('div', 'kom-meta');
+    if (k.bintang) { const s = buat('span', 'stars', bintangTeks(k.bintang)); s.setAttribute('aria-label', `${k.bintang} dari 5 bintang`); m.appendChild(s); }
+    if (k.aplikasi) m.appendChild(buat('span', 'kom-app', k.aplikasi));
+    return m;
+  }
   function kartu(k) {
     const el = buat('article', 'kom-item');
     const top = buat('div', 'kom-top');
     const tm = buat('time', '', waktu(k.dibuat)); tm.dateTime = new Date(k.dibuat).toISOString();
     top.append(buat('span', 'kom-av', (String(k.nama).trim()[0] || '?').toUpperCase()), buat('b', '', k.nama), tm);
-    el.append(top, buat('p', 'kom-isi', k.isi));
+    el.appendChild(top);
+    const mt = meta(k); if (mt) el.appendChild(mt);
+    el.appendChild(buat('p', 'kom-isi', k.isi));
     if (k.balasan) {
       const b = buat('div', 'kom-bls'), s = buat('small', '', 'Balasan Ziee Media'), p = buat('p');
       if (k.balasan_oleh === 'ai') s.appendChild(buat('span', 'kom-tag', 'AI'));
@@ -1310,9 +1550,39 @@ html[data-theme="ungu"]{--acc:#7C3AED;--acc-d:#6D28D9;--acc-hi:#A78BFA;--acc-rgb
       daftar.forEach(k => list.appendChild(kartu(k)));
       if (daftar.length) palingLama = daftar[daftar.length - 1].id;
       more.hidden = !daftar.length || list.querySelectorAll('.kom-item').length >= (d.jumlah || 0);
-      if (!list.children.length) list.appendChild(buat('p', 'kom-empty', 'Belum ada komentar. Jadilah yang pertama!'));
+      if (!list.children.length) list.appendChild(buat('p', 'kom-empty', 'Belum ada ulasan. Jadilah yang pertama memberi ulasan!'));
       return d;
     });
+  }
+  // Ringkasan bintang + ulasan pilihan → bagian ulasan, hero, dan kartu aplikasi.
+  function muatUlasan() {
+    return get('/ulasan').then(u => {
+      if (!u || !u.ok) return;
+      if (u.jumlah > 0) {
+        $('#ulRata').textContent = koma(u.rata); $('#ulBintang').textContent = bintangTeks(Math.round(u.rata));
+        $('#ulJumlah').textContent = `dari ${fmt(u.jumlah)} ulasan pengguna`; $('#ulSkor').hidden = false;
+      }
+      if (u.jumlah >= 3) { // tampilkan di hero setelah cukup ulasan
+        $('#htRateVal').textContent = koma(u.rata); $('#htRateN').textContent = `dari ${fmt(u.jumlah)} ulasan`; $('#htRate').hidden = false;
+      }
+      document.querySelectorAll('[data-rate]').forEach(el => {
+        const r = (u.perAplikasi || {})[el.dataset.rate]; if (!r) return;
+        el.textContent = '';
+        el.append(buat('span', 'stars', bintangTeks(Math.round(r.rata))), buat('b', '', koma(r.rata)), buat('span', '', `(${fmt(r.jumlah)} ulasan)`));
+        el.hidden = false;
+      });
+      const wadah = $('#ulSorot'); wadah.textContent = '';
+      (u.sorotan || []).forEach(k => {
+        const c = buat('figure', 'ul-card');
+        if (k.sematkan) c.appendChild(buat('span', 'ul-pin', 'Pilihan'));
+        if (k.bintang) { const s = buat('span', 'stars', bintangTeks(k.bintang)); s.setAttribute('aria-label', `${k.bintang} dari 5 bintang`); c.appendChild(s); }
+        c.appendChild(buat('blockquote', 'ul-q', k.isi));
+        const who = buat('figcaption', 'ul-who'), info = buat('div');
+        info.append(buat('b', '', k.nama), buat('small', '', k.aplikasi ? `Pengguna ${k.aplikasi}` : 'Pengguna Ziee Media'));
+        who.append(buat('span', 'kom-av', (String(k.nama).trim()[0] || '?').toUpperCase()), info);
+        c.appendChild(who); wadah.appendChild(c);
+      });
+    }).catch(() => {});
   }
   more.addEventListener('click', () => { more.disabled = true; muat(true).catch(() => {}).finally(() => { more.disabled = false; }); });
   const pesan = (t, cls) => { msg.textContent = t; msg.className = `kom-msg ${cls || ''}`; };
@@ -1320,13 +1590,16 @@ html[data-theme="ungu"]{--acc:#7C3AED;--acc-d:#6D28D9;--acc-hi:#A78BFA;--acc-rgb
     e.preventDefault();
     const nama = $('#komNama').value.trim(), isi = $('#komIsi').value.trim();
     if (nama.length < 2) return pesan('Isi nama minimal 2 huruf.', 'err');
-    if (isi.length < 3) return pesan('Komentar masih kosong.', 'err');
+    if (isi.length < 3) return pesan('Ulasan masih kosong.', 'err');
+    const pilih = form.querySelector('input[name=bintang]:checked');
     const btn = form.querySelector('button[type=submit]');
     btn.disabled = true; pesan('Mengirim…');
-    post('/komentar', { nama, isi, situs: $('#komSitus').value, lama: Date.now() - mulai }).then(r => {
-      if (!r.ok) return pesan(r.pesan || 'Komentar gagal dikirim.', 'err');
-      pesan(r.pesan || 'Terima kasih!', 'ok');
-      $('#komIsi').value = '';
+    post('/komentar', { nama, isi, bintang: pilih ? Number(pilih.value) : 0, aplikasi: $('#komApp').value,
+      situs: $('#komSitus').value, lama: Date.now() - mulai }).then(r => {
+      if (!r.ok) return pesan(r.pesan || 'Ulasan gagal dikirim.', 'err');
+      pesan((r.pesan || 'Terima kasih!').replace('komentar', 'ulasan'), 'ok');
+      $('#komIsi').value = ''; if (pilih) pilih.checked = false; $('#bintangKet').textContent = '';
+      if (r.komentar) muatUlasan();
       try { localStorage.setItem('zm-nama', nama); } catch (e) {}
       if (r.komentar) {
         const kosong = list.querySelector('.kom-empty'); if (kosong) kosong.remove();
@@ -1387,7 +1660,7 @@ html[data-theme="ungu"]{--acc:#7C3AED;--acc-d:#6D28D9;--acc-hi:#A78BFA;--acc-rgb
   inp.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); kirim(inp.value); } });
   chips.addEventListener('click', e => { const b = e.target.closest('button'); if (b) kirim(b.textContent); });
 
-  muat(false).then(() => { sec.hidden = false; siap = true; fab.hidden = box.classList.contains('open'); sapa(); }).catch(() => {});
+  muat(false).then(() => { sec.hidden = false; siap = true; fab.hidden = box.classList.contains('open'); sapa(); muatUlasan(); }).catch(() => {});
 })();
 </script>
 </body>

@@ -461,6 +461,9 @@ function unduh(){
     const h = el('div', 'kom-h');
     h.append(el('b', '', k.nama), el('span', `badge ${k.status}`, k.status === 'tunggu' ? 'menunggu' : k.status), el('time', '', tgl(k.dibuat)));
     if (k.alasan) h.append(el('span', 'badge', k.alasan));
+    if (k.bintang) { const s = el('span', '', '★★★★★'.slice(0, k.bintang) + '☆☆☆☆☆'.slice(0, 5 - k.bintang)); s.style.color = '#FBBF24'; h.append(s); }
+    if (k.aplikasi) h.append(el('span', 'badge', k.aplikasi));
+    if (k.sematkan) h.append(el('span', 'badge tampil', '📌 ulasan pilihan'));
     box.append(h, el('p', '', k.isi));
     if (k.balasan) box.append(el('p', 'bls', `${k.balasan_oleh === 'ai' ? 'Balasan AI' : 'Balasan admin'}: ${k.balasan}`));
     const act = el('div', 'act');
@@ -475,6 +478,7 @@ function unduh(){
     };
     if (k.status !== 'tampil') aksi('✓ Tampilkan', { aksi: 'tampil' });
     if (k.status === 'tampil') aksi('Sembunyikan', { aksi: 'sembunyi' });
+    if (k.status === 'tampil') aksi(k.sematkan ? 'Lepas dari ulasan pilihan' : '📌 Jadikan ulasan pilihan', { aksi: k.sematkan ? 'lepas' : 'sematkan' });
     const bBalas = el('button', '', k.balasan ? '✎ Ubah balasan' : '✎ Balas'); bBalas.type = 'button';
     bBalas.onclick = () => {
       if (box.querySelector('.balas')) return;
