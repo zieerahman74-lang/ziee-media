@@ -43,6 +43,14 @@
   ],
   "rewrites": [
     {
+      "source": "/admin-lisensi",
+      "destination": "/admin-lisensi.html"
+    },
+    {
+      "source": "/admin/api/:path*",
+      "destination": "https://zeemedia-lisensi.zieerahman74.workers.dev/admin/api/:path*"
+    },
+    {
       "source": "/lisensi",
       "destination": "https://zeemedia-lisensi.zieerahman74.workers.dev/"
     },

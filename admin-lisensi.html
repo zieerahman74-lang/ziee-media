@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin Lisensi · Ziee Media Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Urbanist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --soil:#0B1120;--bone:#F1F5F9;--bone-soft:rgba(241,245,249,.74);--bone-faint:rgba(241,245,249,.5);
+  --cyan:#38BDF8;--rose:#FB7185;--lilac:#C4B5FD;--indigo:#4F46E5;--amber:#FBBF24;--green:#4ADE80;
+  --hair:rgba(255,255,255,.14);--glass:rgba(255,255,255,.065);--glass-h:rgba(255,255,255,.115);
+  --paper:rgba(244,248,255,.84);--sand:rgba(226,236,250,.72);--soil-soft:rgba(15,23,42,.72);--soil-faint:rgba(15,23,42,.5);--soil-stroke:rgba(15,23,42,.16);
+  --shadow:0 18px 46px -20px rgba(2,6,23,.62),inset 0 1px 0 rgba(255,255,255,.16);
+  --shadow-l:0 18px 44px -22px rgba(15,23,42,.36),inset 0 1px 0 rgba(255,255,255,.72);
+  --blur:blur(22px) saturate(160%);
+  --sans:'Urbanist',system-ui,-apple-system,Segoe UI,sans-serif;--mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
+  --r:22px;--pill:9999px;--sbw:276px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font:15px/1.5 var(--sans);color:var(--bone);background:
+  radial-gradient(62rem 42rem at 12% 8%,rgba(56,189,248,.24),transparent 60%),
+  radial-gradient(54rem 38rem at 88% 12%,rgba(99,102,241,.28),transparent 62%),
+  radial-gradient(48rem 36rem at 76% 88%,rgba(168,85,247,.22),transparent 60%),
+  radial-gradient(44rem 34rem at 18% 92%,rgba(14,165,233,.18),transparent 58%),
+  linear-gradient(145deg,#070B16 0%,#0F172A 48%,#111827 100%);background-attachment:fixed}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit;color:inherit}
+code,.mono{font-family:var(--mono)}
+svg{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- Login ---------- */
+.gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.gate-card{width:100%;max-width:410px;padding:32px;border-radius:var(--r);background:rgba(30,41,66,.72);border:1px solid var(--hair);box-shadow:var(--shadow);backdrop-filter:var(--blur)}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan);font-weight:500}
+.gate-card h1{font-weight:500;font-size:30px;letter-spacing:-.02em;margin:4px 0 22px}
+.field-lbl{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--bone-soft);margin-bottom:8px}
+.pw{display:flex;align-items:center;border:1px solid var(--hair);border-radius:var(--pill);background:rgba(11,17,32,.4);padding:0 8px 0 18px;transition:border-color .2s}
+.pw:focus-within{border-color:var(--cyan)}
+.pw input{flex:1;border:0;background:none;outline:none;height:44px;min-width:0}
+.icon-btn{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;border:0;background:none;color:var(--bone-soft);cursor:pointer}
+.icon-btn:hover{background:var(--glass-h);color:var(--bone)}
+.gate-foot{display:flex;justify-content:space-between;align-items:center;margin-top:24px}
+.gate-foot a{color:var(--bone-soft);text-decoration:none;font-size:14px}
+.gate-msg{min-height:20px;margin-top:12px;font-size:14px;color:var(--rose)}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 20px;border-radius:var(--pill);border:1px solid var(--hair);background:transparent;cursor:pointer;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;transition:background .2s,border-color .2s,transform .15s}
+.btn:active{transform:scale(.97)}
+.btn:hover{background:var(--glass-h);border-color:rgba(255,255,255,.3)}
+.btn-pri{background:var(--cyan);border-color:var(--cyan);color:#06202c}
+.btn-pri:hover{background:#7DD3FC;border-color:#7DD3FC}
+.btn-dark{background:var(--soil);border-color:var(--soil);color:var(--bone)}
+.btn-dark:hover{background:#1E293B;border-color:#1E293B}
+.btn-round{width:40px;padding:0}
+.btn-sm{height:30px;padding:0 12px;font-size:11px}
+.light .btn{border-color:var(--soil-stroke);color:var(--soil)}
+.light .btn:hover{background:rgba(255,255,255,.6);border-color:rgba(15,23,42,.3)}
+.light .btn-dark{color:var(--bone);border-color:var(--soil)}
+.light .btn-dark:hover{background:#1E293B}
+.light .btn-danger{color:var(--indigo);border-color:rgba(79,70,229,.5)}
+.light .btn-danger:hover{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+.light .btn-warn{color:#9A3412}
+
+/* ---------- Shell ---------- */
+.shell{display:flex;gap:28px;padding:16px;min-height:100vh}
+.sidebar{position:sticky;top:16px;height:calc(100vh - 32px);width:var(--sbw);flex:none;display:flex;flex-direction:column;padding:20px 16px;border-radius:var(--r);background:linear-gradient(180deg,rgba(14,116,144,.32),rgba(30,41,82,.45));border:1px solid var(--hair);box-shadow:var(--shadow);backdrop-filter:var(--blur)}
+.brand{display:flex;align-items:center;gap:10px;padding:0 6px 16px}
+.brand-mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--cyan);color:#06202c;font-weight:800;font-size:14px}
+.brand b{font-weight:700;font-size:15px;display:block;line-height:1.2}
+.brand small{color:var(--bone-faint);font-size:12px}
+.side-search{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:var(--pill);border:1px solid var(--hair);background:rgba(11,17,32,.28);color:var(--bone-soft);margin-bottom:12px}
+.side-search input{flex:1;border:0;outline:none;background:none;min-width:0;font-size:14px}
+.side-search input::placeholder{color:var(--bone-faint)}
+.nav{flex:1;overflow-y:auto}
+.nav-sec{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--bone-faint);padding:18px 12px 8px}
+.nav a{display:flex;align-items:center;gap:12px;height:46px;padding:0 14px;border-radius:var(--pill);color:var(--bone-soft);text-decoration:none;font-size:14.5px;font-weight:500;transition:background .2s,color .2s;margin-bottom:4px}
+.nav a:hover{background:var(--glass-h);color:var(--bone)}
+.nav a.on{background:rgba(241,245,249,.9);color:var(--soil);font-weight:700}
+.nav a .cnt{margin-left:auto;font-size:12px;color:inherit;opacity:.7;font-family:var(--mono)}
+.side-foot{border-top:1px solid var(--hair);padding:16px 6px 0;display:flex;align-items:center;gap:10px}
+.avatar{width:36px;height:36px;border-radius:50%;background:var(--cyan);color:#06202c;display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}
+.side-foot .who{flex:1;min-width:0}
+.side-foot .who b{display:block;font-size:14px}
+.side-foot .who small{color:var(--bone-faint);font-size:12px}
+.side-foot .icon-btn{background:var(--soil);color:var(--bone)}
+.main{flex:1;min-width:0;display:flex;flex-direction:column;gap:28px;padding-bottom:40px}
+.topbar{display:none}
+.scrim{display:none}
+
+/* ---------- Surfaces ---------- */
+.hero{padding:32px;border-radius:var(--r);background:linear-gradient(120deg,rgba(30,58,138,.4),rgba(67,56,202,.42));border:1px solid var(--hair);box-shadow:var(--shadow);backdrop-filter:var(--blur);display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.hero h1{font-weight:400;font-size:44px;letter-spacing:-.03em;line-height:1.1;margin:0 0 10px}
+.hero p{margin:0;color:var(--bone-soft)}
+.hero .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.stat{padding:22px 26px;border-radius:var(--r);background:var(--glass);border:1px solid var(--hair);box-shadow:var(--shadow);backdrop-filter:var(--blur)}
+.stat small{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--bone-soft)}
+.stat b{display:block;font-weight:400;font-size:38px;line-height:1.15;margin:4px 0 2px}
+.stat b span{font-size:20px;color:var(--bone-faint)}
+.stat p{margin:0;font-size:13px;color:var(--bone-soft)}
+.light{padding:32px;border-radius:var(--r);background:var(--paper);color:var(--soil);border:1px solid rgba(255,255,255,.62);box-shadow:var(--shadow-l);backdrop-filter:var(--blur)}
+.light h2{font-weight:400;font-size:32px;letter-spacing:-.02em;margin:0 0 6px;line-height:1.2}
+.light .lead{margin:0 0 22px;color:var(--soil-soft);font-size:14.5px}
+.light .note{margin:12px 0 0;color:var(--soil-soft);font-size:13px;font-style:italic}
+.head-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px}
+.inset{background:var(--sand);border-radius:18px;padding:22px}
+
+/* ---------- Forms (light) ---------- */
+.form{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}
+.form label{display:flex;flex-direction:column;gap:8px;flex:1 1 170px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--soil-soft)}
+.form label.wide{flex:3 1 320px}
+.form label.full{flex:1 1 100%}
+.form label.xs{flex:0 1 110px}
+.light input,.light select,.light textarea{height:44px;padding:0 18px;border-radius:var(--pill);border:1px solid var(--soil-stroke);background:rgba(255,255,255,.55);color:var(--soil);outline:none;min-width:0;font-size:15px;letter-spacing:0;text-transform:none;transition:border-color .2s,background .2s}
+.light textarea{height:auto;padding:12px 18px;border-radius:18px;resize:vertical}
+.light select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B1120' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:14px;padding-right:40px}
+.light input:focus,.light select:focus,.light textarea:focus{border-color:var(--indigo);background:rgba(255,255,255,.85)}
+.light input::placeholder,.light textarea::placeholder{color:var(--soil-faint)}
+.filters{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 8px}
+.filters .search{flex:2 1 280px;position:relative}
+.filters .search svg{position:absolute;left:16px;top:14px;color:var(--soil-soft)}
+.filters .search input{width:100%;padding-left:42px}
+.filters select{flex:0 1 200px}
+
+/* ---------- Table ---------- */
+.tbl-wrap{overflow-x:auto;margin:0 -8px}
+table{width:100%;border-collapse:collapse;min-width:960px}
+th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--soil-soft);font-weight:500;text-align:left;padding:16px 14px;border-bottom:1px solid var(--soil-stroke)}
+td{padding:16px 14px;border-bottom:1px solid var(--soil-stroke);vertical-align:middle;font-size:14.5px}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:rgba(255,255,255,.35)}
+td code{font-size:12.5px;font-weight:600;white-space:nowrap;user-select:all}
+td .sub{display:block;font-size:13px;color:var(--soil-soft);margin-top:2px}
+td.nm{max-width:240px;overflow-wrap:anywhere}
+td.acts-cell{text-align:right}
+.acts{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+th:last-child{text-align:right}
+.empty{padding:28px 14px;text-align:center;color:var(--soil-soft)}
+.tag{display:inline-block;padding:4px 11px;border-radius:var(--pill);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.tag.ok{background:var(--cyan);color:#06202c}
+.tag.bad{background:var(--rose);color:#3b0712}
+.tag.warn{background:#FDE68A;color:#713F12}
+.tag.mut{background:var(--lilac);color:#2E1065}
+.tag.line{background:none;border:1px solid var(--soil-stroke);color:var(--soil);text-transform:none;letter-spacing:0;font-weight:500}
+
+/* ---------- Ringkasan ---------- */
+.flow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.flow a{display:block;padding:22px;border-radius:18px;background:var(--sand);color:var(--soil);text-decoration:none;transition:transform .2s,background .2s;min-height:170px;position:relative}
+.flow a:hover{transform:translateY(-2px);background:rgba(255,255,255,.8)}
+.flow .ic{width:38px;height:38px;border-radius:10px;background:#fff;display:grid;place-items:center;color:var(--indigo)}
+.flow .tag{position:absolute;top:22px;right:22px}
+.flow b{display:block;font-size:18px;margin-top:40px}
+.flow p{margin:4px 0 0;color:var(--soil-soft);font-size:14px}
+.bars{display:flex;flex-direction:column;gap:18px}
+.bar-row .lbl{display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px;gap:10px}
+.bar-row .lbl b{font-weight:600;text-transform:uppercase}
+.bar-row .lbl b span{font-weight:400;color:var(--soil-soft)}
+.bar-row .lbl small{color:var(--soil-soft);white-space:nowrap}
+.track{height:8px;border-radius:99px;background:rgba(255,255,255,.7);overflow:hidden}
+.fill{height:100%;border-radius:99px;background:var(--indigo);transition:width .5s}
+
+/* ---------- New keys ---------- */
+.keys{display:grid;gap:8px;margin-top:16px}
+.keys:empty{display:none}
+.keys div{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 18px;border-radius:var(--pill);background:rgba(255,255,255,.65);border:1px solid var(--soil-stroke)}
+.keys code{flex:1;font-weight:600;user-select:all}
+.prod-list{display:grid;gap:10px;margin-top:18px}
+.prod-list div{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px;border-radius:16px;background:var(--sand)}
+.prod-list b{font-weight:600}
+.prod-list .tag{margin-left:auto}
+
+/* ---------- Toast ---------- */
+.toasts{position:fixed;right:20px;bottom:20px;display:flex;flex-direction:column;gap:10px;z-index:50;max-width:min(420px,calc(100vw - 40px))}
+.toast{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 20px;border-radius:18px;background:var(--cyan);color:#06202c;box-shadow:0 18px 40px -16px rgba(2,6,23,.7);font-size:14.5px;font-weight:500;animation:tin .3s cubic-bezier(.41,1.79,.64,1)}
+.toast.bad{background:var(--rose);color:#3b0712}
+.toast.warn{background:#FDE68A;color:#713F12}
+.toast span{flex:1}
+.toast button{border:0;background:rgba(255,255,255,.5);width:28px;height:28px;border-radius:50%;cursor:pointer;display:grid;place-items:center;color:inherit}
+@keyframes tin{from{opacity:0;transform:translateY(12px) scale(.96)}}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1100px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:1fr}}
+@media (max-width:860px){
+  .shell{display:block;padding:12px}
+  .sidebar{position:fixed;left:12px;top:12px;bottom:12px;height:auto;z-index:40;transform:translateX(calc(-100% - 24px));transition:transform .35s cubic-bezier(.77,0,.175,1);background:linear-gradient(180deg,#0e3a52,#1c2552)}
+  body.nav-open .sidebar{transform:none}
+  body.nav-open .scrim{display:block;position:fixed;inset:0;background:rgba(2,6,23,.58);z-index:30}
+  .topbar{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:18px;background:var(--glass);border:1px solid var(--hair);backdrop-filter:var(--blur);margin-bottom:18px}
+  .topbar b{flex:1}
+  .main{gap:20px}
+  .hero,.light{padding:22px}
+  .hero h1{font-size:32px}
+  .light h2{font-size:26px}
+  .flow{grid-template-columns:1fr}
+}
+@media (max-width:520px){.stats{grid-template-columns:1fr 1fr;gap:12px}.stat{padding:16px}.stat b{font-size:30px}}
+</style>
+</head>
+<body>
+
+<!-- ================= LOGIN ================= -->
+<div class="gate" id="gate">
+  <div class="gate-card">
+    <div class="eyebrow">zieemediastudio.com</div>
+    <h1>Admin Lisensi</h1>
+    <label class="field-lbl" for="token">Kata sandi admin</label>
+    <div class="pw">
+      <input id="token" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi">
+      <button class="icon-btn" type="button" id="eye" title="Tampilkan / sembunyikan"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+    </div>
+    <div class="gate-msg" id="gateMsg"></div>
+    <div class="gate-foot">
+      <a href="/">← Beranda</a>
+      <div style="display:flex;gap:4px">
+        <button class="btn btn-pri" id="login" type="button">Masuk</button>
+        <button class="btn btn-pri btn-round" type="button" tabindex="-1" aria-hidden="true" onclick="document.getElementById('login').click()"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= APP ================= -->
+<div class="shell" id="app" hidden>
+  <div class="scrim" id="scrim"></div>
+  <aside class="sidebar" aria-label="Menu admin">
+    <div class="brand">
+      <div class="brand-mark">ZM</div>
+      <div><b>Ziee Media Studio</b><small>Server Lisensi</small></div>
+    </div>
+    <div class="side-search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="navSearch" placeholder="Cari menu…" aria-label="Cari menu">
+    </div>
+    <nav class="nav" id="nav"></nav>
+    <div class="side-foot">
+      <div class="avatar">ZM</div>
+      <div class="who"><b>Ziee Media Studio</b><small>Admin</small></div>
+      <button class="icon-btn" id="logout" title="Keluar"><svg viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17-5-5 5-5"/><path d="M5 12h12"/></svg></button>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <button class="icon-btn" id="openNav" aria-label="Buka menu"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <b id="topTitle">Admin Lisensi</b>
+    </div>
+
+    <!-- ===== RINGKASAN ===== -->
+    <section data-page="overview" class="page">
+      <div class="hero">
+        <div>
+          <h1>Ziee Media Studio</h1>
+          <p>Server lisensi aktif. Kelola kode lisensi, rilis update, trial, dan perangkat pembeli.</p>
+          <div class="acts">
+            <a class="btn btn-pri" href="#licenses" style="text-decoration:none">Buat &amp; kelola lisensi</a>
+            <a class="btn" href="#releases" style="text-decoration:none;color:inherit">Rilis &amp; update</a>
+            <button class="btn" type="button" id="csvTop">Ekspor CSV</button>
+          </div>
+        </div>
+      </div>
+      <div class="stats" style="margin-top:28px">
+        <div class="stat"><small>Admin lisensi</small><b id="sTotal">0</b><p id="sTotalSub">—</p></div>
+        <div class="stat"><small>Rilis &amp; update</small><b id="sRel">—</b><p>Versi terbaru produk terpilih</p></div>
+        <div class="stat"><small>Trial &amp; produk</small><b id="sProd">0 <span>app</span></b><p id="sProdSub">—</p></div>
+        <div class="stat"><small>Perangkat HWID</small><b id="sDev">0</b><p>Lisensi terikat ke perangkat</p></div>
+      </div>
+      <div class="grid2" style="margin-top:28px">
+        <div class="light">
+          <h2 style="margin-bottom:22px">Alur Menu Operasional</h2>
+          <div class="flow" id="flow"></div>
+        </div>
+        <div class="light">
+          <div class="head-row"><h2 style="font-size:24px">Lisensi per Produk</h2><a class="btn btn-sm" href="#licenses" style="text-decoration:none">Kelola</a></div>
+          <div class="bars" id="bars" style="margin-top:20px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ADMIN LISENSI ===== -->
+    <section data-page="licenses" class="page">
+      <div class="hero">
+        <div><h1>Admin Lisensi</h1><p>Buat, perpanjang, dan pindahkan lisensi. Halaman ini hanya untuk penjual.</p></div>
+        <button class="btn" type="button" id="csv"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>Ekspor CSV</button>
+      </div>
+      <div class="light" style="margin-top:28px">
+        <h2>Buat lisensi baru</h2>
+        <p class="lead">Pilih produk dan masa aktif, lalu kirim kode ke pembeli.</p>
+        <div class="form">
+          <label>Produk<select id="cProduct"></select></label>
+          <label>Nama pembeli (opsional)<input id="cName" maxlength="60" placeholder="contoh: Budi Studio"></label>
+          <label>Masa aktif<select id="cMonths"><option value="12">1 tahun</option><option value="1">1 bulan</option><option value="3">3 bulan</option><option value="6">6 bulan</option><option value="24">2 tahun</option><option value="120">10 tahun</option><option value="1200">Selamanya</option></select></label>
+          <label class="xs">Jumlah<input id="cCount" type="number" min="1" max="50" value="1"></label>
+          <button class="btn btn-dark" id="create" type="button" style="height:44px">Buat kode</button>
+        </div>
+        <p class="note">Masa aktif mulai dihitung saat pembeli mengaktifkan kode, bukan saat kode dibuat.</p>
+        <div class="keys" id="newKeys"></div>
+      </div>
+      <div class="light" style="margin-top:28px">
+        <div class="head-row"><h2>Daftar lisensi</h2><button class="btn btn-sm" id="reload" type="button"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Muat ulang</button></div>
+        <div class="filters">
+          <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="q" placeholder="Cari kode / nama…"></div>
+          <select id="fProduct"><option value="">Semua produk</option></select>
+          <select id="fStatus"><option value="">Semua status</option><option>Aktif</option><option>Belum dipakai</option><option>Dilepas</option><option>Habis</option><option>Dinonaktifkan</option></select>
+        </div>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Kode</th><th>Produk</th><th>Pembeli</th><th>Status</th><th>Berlaku sampai</th><th>Tindakan</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <!-- ===== RILIS ===== -->
+    <section data-page="releases" class="page">
+      <div class="hero"><div><h1>Rilis &amp; Update</h1><p>Umumkan versi terbaru. Aplikasi pembeli yang versinya lebih lama akan menampilkan tombol "Update tersedia".</p></div></div>
+      <div class="light" style="margin-top:28px">
+        <div class="head-row"><h2>Rilis terbaru</h2><span class="tag line" id="rInfo">—</span></div>
+        <p class="lead">Isi setelah installer baru diunggah. Kosongkan versi dan tautan lalu simpan untuk menghapus.</p>
+        <div class="form">
+          <label>Produk<select id="rProduct"></select></label>
+          <label class="xs" style="flex-basis:150px">Versi<input id="rVersion" placeholder="0.9.81"></label>
+          <label class="wide">Tautan unduhan installer<input id="rUrl" placeholder="https://github.com/.../releases/download/..."></label>
+          <label class="full">Apa yang baru (singkat)<textarea id="rNotes" rows="4" maxlength="600"></textarea></label>
+          <button class="btn btn-dark" id="rSave" type="button" style="height:44px">Simpan rilis</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TRIAL & PRODUK ===== -->
+    <section data-page="products" class="page">
+      <div class="hero"><div><h1>Trial &amp; Produk</h1><p>Atur masa trial per perangkat dan kelola daftar aplikasi yang memakai server ini.</p></div></div>
+      <div class="light" style="margin-top:28px">
+        <h2>Masa trial perangkat</h2>
+        <p class="lead">Tempel "kode perangkat" dari layar lisensi aplikasi untuk memberi trial tambahan (0 = trial langsung habis).</p>
+        <div class="form">
+          <label>Produk<select id="tProduct"></select></label>
+          <label class="wide">Kode perangkat<input id="tDevice" placeholder="Tempel kode perangkat"></label>
+          <label class="xs">Hari<input id="tDays" type="number" min="0" max="365" value="3"></label>
+          <button class="btn btn-dark" id="trialSet" type="button" style="height:44px">Terapkan</button>
+        </div>
+      </div>
+      <div class="light" style="margin-top:28px">
+        <h2>Produk</h2>
+        <p class="lead">Server ini bisa dipakai untuk aplikasi lain. Tambahkan atau ubah produk di sini.</p>
+        <div class="form">
+          <label>ID produk<input id="pId" placeholder="contoh: ziee-audio"></label>
+          <label>Nama<input id="pName" placeholder="ZIEE AUDIO"></label>
+          <label class="xs" style="flex-basis:130px">Awalan kode<input id="pPrefix" maxlength="5" placeholder="ZAU"></label>
+          <label class="xs" style="flex-basis:120px">Hari trial<input id="pTrial" type="number" min="0" max="90" value="3"></label>
+          <button class="btn btn-dark" id="pSave" type="button" style="height:44px">Simpan produk</button>
+        </div>
+        <div class="prod-list" id="pList"></div>
+      </div>
+    </section>
+
+    <!-- ===== PERANGKAT ===== -->
+    <section data-page="devices" class="page">
+      <div class="hero"><div><h1>Perangkat HWID</h1><p>Lisensi yang sedang terikat ke komputer pembeli. Lepas perangkat supaya kode bisa diaktifkan di komputer baru.</p></div></div>
+      <div class="light" style="margin-top:28px">
+        <div class="head-row"><h2>Lisensi terikat perangkat</h2><button class="btn btn-sm" id="reload2" type="button">Muat ulang</button></div>
+        <div class="tbl-wrap" style="margin-top:14px"><table>
+          <thead><tr><th>Kode</th><th>Produk</th><th>Pembeli</th><th>Status</th><th>Berlaku sampai</th><th>Tindakan</th></tr></thead>
+          <tbody id="devRows"></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <!-- ===== PENGATURAN ===== -->
+    <section data-page="settings" class="page">
+      <div class="hero"><div><h1>Pengaturan</h1><p>Sesi login dan informasi panel.</p></div></div>
+      <div class="light" style="margin-top:28px">
+        <h2>Sesi admin</h2>
+        <p class="lead">Kata sandi hanya disimpan sementara di tab browser ini dan terhapus saat tab ditutup.</p>
+        <div class="inset" style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap">
+          <div><b>Server</b><div class="mono" style="font-size:13px;color:var(--soil-soft)" id="srvUrl"></div></div>
+          <button class="btn btn-dark" id="logout2" type="button">Keluar dari panel</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+/* API base: same origin (/admin/api/...). Works on the Cloudflare worker and via the Vercel rewrite. */
+const API_BASE='/admin/api/';
+let token=sessionStorage.getItem('adm')||'',items=[],now=Date.now(),products={},releaseCache={};
+
+const ICON={
+  overview:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  key:'<circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.3-9.3M17 6l3 3M14 9l2 2"/>',
+  download:'<path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/>',
+  columns:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/>',
+  sliders:'<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
+  settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>'
+};
+const svg=n=>'<svg viewBox="0 0 24 24">'+ICON[n]+'</svg>';
+const NAV=[
+  {id:'overview',label:'Ringkasan',sec:'Operasional',icon:'overview'},
+  {id:'licenses',label:'Admin Lisensi',sec:'Operasional',icon:'key',count:()=>items.length},
+  {id:'releases',label:'Rilis & Update',sec:'Operasional',icon:'download'},
+  {id:'products',label:'Trial & Produk',sec:'Operasional',icon:'columns',count:()=>Object.keys(products).length},
+  {id:'devices',label:'Perangkat HWID',sec:'Operasional',icon:'sliders',count:()=>items.filter(i=>i.d).length},
+  {id:'settings',label:'Pengaturan',sec:'Sistem',icon:'settings'}
+];
+
+function el(tag,text,cls){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}
+function toast(text,cls=''){if(!text)return;const t=el('div',null,'toast '+cls);t.append(el('span',text));const x=el('button','×');x.onclick=()=>t.remove();t.append(x);$('toasts').append(t);setTimeout(()=>t.remove(),4500)}
+const say=toast;
+async function api(action,body={}){const r=await fetch(API_BASE+action,{method:'POST',headers:{authorization:'Bearer '+token,'content-type':'application/json'},body:JSON.stringify(body)});const d=await r.json().catch(()=>({ok:false,message:'Jawaban server tidak terbaca.'}));if(!d.ok)throw new Error(d.message||'Gagal');return d}
+const fmt=t=>t?new Date(t).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'}):'—';
+function status(i){if(i.r)return['Dinonaktifkan','bad'];if(!i.e)return[i.d?'Aktif':'Belum dipakai','mut'];if(i.e<now)return['Habis','warn'];return[i.d?'Aktif':'Dilepas','ok']}
+const isLife=i=>(i.m||0)>=1200||(i.e&&i.e-now>50*365*864e5);
+const pName=id=>(products[id]&&products[id].name)||id;
+
+/* ---------- Navigation ---------- */
+function route(){const h=location.hash.replace('#','');return NAV.some(n=>n.id===h)?h:'overview'}
+function drawNav(){const q=$('navSearch').value.trim().toLowerCase();const nav=$('nav');nav.textContent='';const cur=route();let sec='';
+  for(const n of NAV){if(q&&!n.label.toLowerCase().includes(q))continue;if(n.sec!==sec){sec=n.sec;nav.append(el('div',sec,'nav-sec'))}
+    const a=el('a',null,n.id===cur?'on':'');a.href='#'+n.id;a.innerHTML=svg(n.icon);a.append(el('span',n.label));
+    if(n.count){a.append(el('span',String(n.count()),'cnt'))}a.onclick=()=>document.body.classList.remove('nav-open');nav.append(a)}}
+function show(){const cur=route();document.querySelectorAll('.page').forEach(p=>p.hidden=p.dataset.page!==cur);const n=NAV.find(x=>x.id===cur);
+  document.title=n.label+' · Ziee Media Studio';$('topTitle').textContent=n.label;drawNav();window.scrollTo(0,0)}
+window.addEventListener('hashchange',show);
+$('navSearch').oninput=drawNav;
+$('openNav').onclick=()=>document.body.classList.add('nav-open');
+$('scrim').onclick=()=>document.body.classList.remove('nav-open');
+
+/* ---------- Table rows ---------- */
+function row(i){const tr=el('tr');
+  const c=el('td');c.append(el('code',i.key));if(i.c)c.append(el('span','Dibuat '+fmt(i.c),'sub'));
+  const pr=el('td',pName(i.p));
+  const nm=el('td',i.n||'—','nm');nm.title=i.n||'';
+  const[s,cls]=status(i);const st=el('td');st.append(el('span',s,'tag '+cls));
+  const life=isLife(i);const sd=el('td');
+  if(life){sd.textContent='Selamanya';sd.append(el('span',i.e?'Lifetime':'sejak aktivasi','sub'))}
+  else if(i.e){sd.textContent=fmt(i.e);const left=Math.ceil((i.e-now)/864e5);sd.append(el('span',left>=0?left+' hari lagi':'sudah lewat','sub'))}
+  else{sd.textContent=(i.m||12)+' bulan';sd.append(el('span','sejak aktivasi','sub'))}
+  const act=el('td',null,'acts-cell');const box=el('div',null,'acts');act.append(box);
+  const b=(label,fn,cls='')=>{const x=el('button',label,'btn btn-sm '+cls);x.type='button';x.onclick=fn;box.append(x)};
+  b('Salin',()=>navigator.clipboard.writeText(i.key).then(()=>say('Kode disalin.')));
+  if(!life)b('+1 tahun',()=>run('extend',{key:i.key,months:12},'Diperpanjang 1 tahun.'));
+  if(i.d)b('Lepas perangkat',()=>confirm('Lepas lisensi ini dari perangkat lama supaya bisa diaktifkan di perangkat baru?')&&run('release',{key:i.key},'Perangkat dilepas.'));
+  if(i.r)b('Aktifkan lagi',()=>run('restore',{key:i.key},'Lisensi diaktifkan lagi.'));
+  else b('Nonaktifkan',()=>confirm('Nonaktifkan lisensi ini?')&&run('revoke',{key:i.key},'Lisensi dinonaktifkan.'),'btn-warn');
+  b('Hapus',()=>{const t=prompt('HAPUS PERMANEN lisensi '+i.key+(i.n?' ('+i.n+')':'')+'?\nPengguna langsung kehilangan lisensi dan kode ini tidak bisa dipakai lagi. Tindakan ini tidak bisa dibatalkan.\n\nKetik HAPUS untuk melanjutkan:');if(t===null)return;if(t.trim().toUpperCase()!=='HAPUS'){say('Batal: konfirmasi tidak cocok.','warn');return}run('delete',{key:i.key,confirm:i.key},'Lisensi dihapus permanen.')},'btn-danger');
+  tr.append(c,pr,nm,st,sd,act);return tr}
+function fill(body,list,emptyText){body.textContent='';for(const i of list)body.append(row(i));
+  if(!list.length){const tr=el('tr');const td=el('td',emptyText,'empty');td.colSpan=6;tr.append(td);body.append(tr)}}
+function filtered(){const q=$('q').value.trim().toLowerCase(),fp=$('fProduct').value,fs=$('fStatus').value;
+  return items.filter(i=>(!q||i.key.toLowerCase().includes(q)||(i.n||'').toLowerCase().includes(q))&&(!fp||i.p===fp)&&(!fs||status(i)[0]===fs))}
+function draw(){fill($('rows'),filtered(),items.length?'Tidak ada lisensi yang cocok.':'Belum ada lisensi.');
+  fill($('devRows'),items.filter(i=>i.d),'Belum ada lisensi yang terikat ke perangkat.');drawOverview();drawNav()}
+
+/* ---------- Ringkasan ---------- */
+function drawOverview(){const act=items.filter(i=>status(i)[0]==='Aktif').length,unused=items.filter(i=>!i.d&&!i.r&&!i.e).length,off=items.filter(i=>i.r).length,exp=items.filter(i=>status(i)[0]==='Habis').length;
+  $('sTotal').textContent=items.length;$('sTotalSub').textContent=act+' aktif · '+unused+' belum dipakai'+(exp?' · '+exp+' habis':'')+(off?' · '+off+' nonaktif':'');
+  const pk=Object.keys(products);$('sProd').innerHTML='';$('sProd').append(String(pk.length),' ',el('span','app'));
+  $('sProdSub').textContent=pk.length?'Trial bawaan '+Math.min(...pk.map(k=>products[k].trialDays||0))+'–'+Math.max(...pk.map(k=>products[k].trialDays||0))+' hari':'Belum ada produk';
+  $('sDev').textContent=items.filter(i=>i.d).length;
+  const rv=Object.values(releaseCache).filter(r=>r&&r.version);$('sRel').innerHTML='';
+  if(rv.length){$('sRel').append(String(rv.length),' ',el('span','rilis'))}else $('sRel').textContent='—';
+  const bars=$('bars');bars.textContent='';
+  for(const k of pk){const n=items.filter(i=>i.p===k).length,pct=items.length?Math.round(n/items.length*100):0;
+    const r=el('div',null,'bar-row');const l=el('div',null,'lbl');const b=el('b',products[k].name+' ');b.append(el('span','('+products[k].prefix+')'));
+    l.append(b,el('small',n+' kode · '+pct+'%'));const t=el('div',null,'track');const f=el('div',null,'fill');f.style.width=Math.max(pct,n?3:0)+'%';t.append(f);r.append(l,t);bars.append(r)}
+  if(!pk.length)bars.append(el('p','Belum ada produk.','lead'));
+  const flow=$('flow');flow.textContent='';
+  [['licenses','key','1. Admin Lisensi','Buat kode satuan/batch, salin, lepas PC, nonaktifkan, atau hapus',items.length+' kode'],
+   ['releases','download','2. Rilis & Update','Atur versi terbaru & tautan installer GitHub Releases',rv.length+' aktif'],
+   ['products','columns','3. Trial & Produk','Atur trial per kode perangkat dan kelola daftar produk',pk.length+' produk'],
+   ['devices','sliders','4. Perangkat HWID','Pantau lisensi yang terikat ke komputer dan lepas kapan saja',items.filter(i=>i.d).length+' PC']
+  ].forEach(([id,ic,t,d,tg],ix)=>{const a=el('a');a.href='#'+id;const i=el('div',null,'ic');i.innerHTML=svg(ic);a.append(i,el('span',tg,'tag '+(ix===0?'ok':'line')),el('b',t),el('p',d));flow.append(a)})}
+
+/* ---------- Data ---------- */
+async function run(action,body,done){try{await api(action,body);say(done);await load()}catch(e){say(e.message,'bad')}}
+async function load(){const d=await api('list');items=d.items||[];now=d.now||Date.now();draw()}
+async function loadProducts(){const d=await api('products');products=d.products||{};
+  for(const id of['cProduct','tProduct','rProduct']){const s=$(id),keep=s.value;s.textContent='';for(const[k,v]of Object.entries(products)){const o=el('option',v.name);o.value=k;s.append(o)}if(keep&&products[keep])s.value=keep}
+  const fp=$('fProduct'),kf=fp.value;fp.length=1;for(const[k,v]of Object.entries(products)){const o=el('option',v.name);o.value=k;fp.append(o)}fp.value=kf;
+  const pl=$('pList');pl.textContent='';for(const[k,v]of Object.entries(products)){const r=el('div');r.append(el('b',v.name),el('code',k,'mono'),el('span','trial '+v.trialDays+' hari','tag line'));
+    const ed=el('button','Ubah','btn btn-sm');ed.type='button';ed.onclick=()=>{$('pId').value=k;$('pName').value=v.name;$('pPrefix').value=v.prefix;$('pTrial').value=v.trialDays;$('pId').focus()};
+    r.querySelector('.tag').before(el('span','awalan '+v.prefix,'tag line'));r.querySelectorAll('.tag')[0].style.marginLeft='auto';r.append(ed);pl.append(r)}
+  setMonths()}
+async function loadRelease(){try{const d=await api('release-get',{product:$('rProduct').value});const r=d.release||{};releaseCache[$('rProduct').value]=r;
+  $('rVersion').value=r.version||'';$('rUrl').value=r.url||'';$('rNotes').value=r.notes||'';$('rInfo').textContent=r.version?'Rilis aktif: '+r.version:'Belum ada rilis diumumkan.';drawOverview()}catch(e){say(e.message,'bad')}}
+async function loadAllReleases(){for(const k of Object.keys(products)){try{const d=await api('release-get',{product:k});releaseCache[k]=d.release||{}}catch(e){}}drawOverview()}
+
+async function enter(){$('login').disabled=true;try{await loadProducts();await load();sessionStorage.setItem('adm',token);
+    $('gate').hidden=true;$('app').hidden=false;$('gateMsg').textContent='';$('srvUrl').textContent=location.origin+API_BASE;show();loadRelease();loadAllReleases()}
+  catch(e){$('gateMsg').textContent=e.message;sessionStorage.removeItem('adm')}finally{$('login').disabled=false}}
+function logout(){sessionStorage.removeItem('adm');token='';items=[];$('app').hidden=true;$('gate').hidden=false;$('token').value='';$('token').focus()}
+
+/* Audio Cleaner & Murottal dijual sekali bayar: otomatis pilih "Selamanya". */
+function setMonths(){$('cMonths').value=['ziee-audio-cleaner','ziee-murottal'].includes($('cProduct').value)?'1200':'12'}
+$('cProduct').onchange=setMonths;
+
+$('login').onclick=()=>{token=$('token').value.trim();if(!token){$('gateMsg').textContent='Masukkan kata sandi admin.';return}enter()};
+$('token').onkeydown=e=>{if(e.key==='Enter')$('login').click()};
+$('eye').onclick=()=>{const t=$('token');t.type=t.type==='password'?'text':'password'};
+$('logout').onclick=logout;$('logout2').onclick=logout;
+$('reload').onclick=$('reload2').onclick=()=>load().then(()=>say('Data dimuat ulang.')).catch(e=>say(e.message,'bad'));
+$('q').oninput=draw;$('fProduct').onchange=draw;$('fStatus').onchange=draw;
+
+$('create').onclick=async()=>{try{const d=await api('create',{product:$('cProduct').value,name:$('cName').value,months:+$('cMonths').value,count:+$('cCount').value});const box=$('newKeys');box.textContent='';
+  for(const k of d.keys){const r=el('div');const c=el('button','Salin','btn btn-sm');c.type='button';c.onclick=()=>navigator.clipboard.writeText(k).then(()=>say('Kode disalin.'));r.append(el('code',k),c);box.append(r)}
+  say(d.keys.length+' kode dibuat. Kirim kode ini ke pembeli.');$('cName').value='';await load()}catch(e){say(e.message,'bad')}};
+$('trialSet').onclick=()=>run('device-trial',{product:$('tProduct').value,device:$('tDevice').value.trim(),days:+$('tDays').value},'Masa trial perangkat diperbarui.');
+$('rProduct').onchange=loadRelease;
+$('rSave').onclick=async()=>{try{await api('release-save',{product:$('rProduct').value,version:$('rVersion').value,url:$('rUrl').value,notes:$('rNotes').value});say('Rilis disimpan. Pembeli melihatnya saat aplikasi dibuka berikutnya.');await loadRelease()}catch(e){say(e.message,'bad')}};
+$('pSave').onclick=async()=>{try{await api('product-save',{id:$('pId').value,name:$('pName').value,prefix:$('pPrefix').value,trialDays:+$('pTrial').value});say('Produk disimpan.');await loadProducts();drawOverview();drawNav()}catch(e){say(e.message,'bad')}};
+
+function csv(){const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';const lines=[['Kode','Produk','Pembeli','Status','Dibuat','Berlaku sampai'].map(q).join(',')];
+  for(const i of items)lines.push([i.key,pName(i.p),i.n||'',status(i)[0],fmt(i.c),isLife(i)?'Selamanya':(i.e?fmt(i.e):(i.m||12)+' bulan sejak aktivasi')].map(q).join(','));
+  const a=el('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv'}));a.download='lisensi-'+new Date().toISOString().slice(0,10)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$('csv').onclick=csv;$('csvTop').onclick=csv;
+
+if(token)enter();else $('token').focus();
+})();
+</script>
+</body>
+</html>
